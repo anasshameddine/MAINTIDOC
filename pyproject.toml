@@ -1,0 +1,24 @@
+[project]
+name = "maintidoc-anass"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "anasshameddine", email = "anass.hameddine.pro@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "ollama>=0.6.5",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.3",
+    "qdrant-client>=1.20.1",
+    "sentence-transformers>=6.3.0",
+]
+
+[project.scripts]
+maintidoc-anass = "maintidoc_anass:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
