@@ -5,7 +5,8 @@ from qdrant_client import QdrantClient, models
 STORAGE = Path("qdrant_storage")
 TEXT_COLLECTION = "maintidoc_text"
 TEXT_DIM = 1024  # taille des vecteurs de bge-m3
-
+IMAGE_COLLECTION = "maintidoc_image"
+IMAGE_DIM = 512  # taille des vecteurs de CLIP ViT-B/32
 
 def get_client() -> QdrantClient:
     return QdrantClient(path=str(STORAGE))
