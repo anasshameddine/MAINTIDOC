@@ -3,11 +3,11 @@ from pathlib import Path
 
 from qdrant_client import models
 
-from maintidoc_anass.build_elements import build_figure_elements, build_table_elements
-from maintidoc_anass.build_text import build_text_elements
-from maintidoc_anass.embed import embed_texts
-from maintidoc_anass.schema import DOCUMENTS, Element
-from maintidoc_anass.store import (
+from maintidoc_anass.ingestion.build_elements import build_figure_elements, build_table_elements
+from maintidoc_anass.ingestion.build_text import build_text_elements
+from maintidoc_anass.core.embed import embed_texts
+from maintidoc_anass.core.schema import DOCUMENTS, Element
+from maintidoc_anass.core.store import (
     TEXT_COLLECTION,
     ensure_text_collection,
     equipment_filter,

@@ -1,7 +1,7 @@
 from collections import Counter
 
-from maintidoc_anass.embed import embed_texts
-from maintidoc_anass.store import TEXT_COLLECTION, equipment_filter, get_client
+from maintidoc_anass.core.embed import embed_texts
+from maintidoc_anass.core.store import TEXT_COLLECTION, equipment_filter, get_client
 
 IMAGE_COLLECTION = "maintidoc_image"
 

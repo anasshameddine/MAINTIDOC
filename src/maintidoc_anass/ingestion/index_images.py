@@ -2,11 +2,11 @@ from pathlib import Path
 
 from qdrant_client import models
 
-from maintidoc_anass.build_elements import build_figure_elements
-from maintidoc_anass.clip_embed import embed_images, embed_queries
-from maintidoc_anass.index_text import point_id
-from maintidoc_anass.schema import DOCUMENTS
-from maintidoc_anass.store import equipment_filter, get_client
+from maintidoc_anass.ingestion.build_elements import build_figure_elements
+from maintidoc_anass.core.clip_embed import embed_images, embed_queries
+from maintidoc_anass.ingestion.index_text import point_id
+from maintidoc_anass.core.schema import DOCUMENTS
+from maintidoc_anass.core.store import equipment_filter, get_client
 
 IMAGE_COLLECTION = "maintidoc_image"
 IMAGE_DIM = 512  # taille des vecteurs de CLIP ViT-B/32

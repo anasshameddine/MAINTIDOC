@@ -4,7 +4,7 @@ from pathlib import Path
 
 import ollama
 
-from maintidoc_anass.build_elements import build_figure_elements
+from maintidoc_anass.ingestion.build_elements import build_figure_elements
 
 VLM = "qwen2.5vl:3b"
 PROMPT = (

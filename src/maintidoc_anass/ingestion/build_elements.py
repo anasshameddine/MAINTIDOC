@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pymupdf
 
-from maintidoc_anass.schema import DOCUMENTS, Element, make_element_id
+from maintidoc_anass.core.schema import DOCUMENTS, Element, make_element_id
 
 EVAL_HEADERS = ("Source attendue", "Comportement attendu")
 ALARM_TAB_RE = re.compile(r"ALARM-TAB-\d+")

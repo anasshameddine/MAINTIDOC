@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from maintidoc_anass.build_elements import build_figure_elements
-from maintidoc_anass.describe import describe_figure
-from maintidoc_anass.schema import DOCUMENTS
+from maintidoc_anass.ingestion.build_elements import build_figure_elements
+from maintidoc_anass.ingestion.describe import describe_figure
+from maintidoc_anass.core.schema import DOCUMENTS
 
 OUT = Path("data/processed/descriptions.json")
 

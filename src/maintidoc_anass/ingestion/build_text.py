@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pymupdf
 
-from maintidoc_anass.schema import DOCUMENTS, Element, make_element_id
+from maintidoc_anass.core.schema import DOCUMENTS, Element, make_element_id
 
 HEADER_RE = re.compile(r"^Page \d+$")
 LABEL_RE = re.compile(
