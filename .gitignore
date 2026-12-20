@@ -14,3 +14,4 @@ data/processed/
 qdrant_storage/
 .env
 *.log
+data/maintenance.db
