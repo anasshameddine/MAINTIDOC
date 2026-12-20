@@ -20,3 +20,7 @@ data/test_maintenance.db
 data/test_scenarios.db
 data/users.db
 data/test_users.db
+
+data/test_security.db
+data/test_security_users.db
+data/logs/
