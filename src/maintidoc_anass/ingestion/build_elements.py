@@ -11,6 +11,7 @@ EVAL_HEADERS = ("Source attendue", "Comportement attendu")
 ALARM_TAB_RE = re.compile(r"ALARM-TAB-\d+")
 
 DESCRIPTIONS = Path("data/processed/descriptions.json")
+OCR = Path("data/processed/ocr.json")
 
 
 def clean_description(text: str) -> str:
@@ -18,6 +19,7 @@ def clean_description(text: str) -> str:
     text = text.replace("**", "")
     text = re.sub(r"(?s)LIAISONS\s*:?.*?(?=TEXTE LIBRE)", "", text)
     return " ".join(text.split())
+
 
 def build_table_elements(key: str, pdf_path: Path) -> list[Element]:
     info = DOCUMENTS[key]
@@ -66,12 +68,16 @@ def build_figure_elements(key: str, figures_json: Path) -> list[Element]:
     descriptions = (
         json.loads(DESCRIPTIONS.read_text(encoding="utf-8")) if DESCRIPTIONS.exists() else {}
     )
+    ocr = json.loads(OCR.read_text(encoding="utf-8")) if OCR.exists() else {}
     elements = []
     for fig in figures:
         if fig["figure_id"] is None:
             continue  # image de couverture : on ignore
         element_id = make_element_id(info.document_id, fig["page"], "fig", 1)
         content = fig["legend"]
+        ocr_text = ocr.get(Path(fig["file"]).name)
+        if ocr_text:
+            content += " | Texte lu (OCR) : " + ocr_text
         if element_id in descriptions:
             content += " | Description automatique (VLM, non verifiee) : " + clean_description(
                 descriptions[element_id]
@@ -91,6 +97,7 @@ def build_figure_elements(key: str, figures_json: Path) -> list[Element]:
             )
         )
     return elements
+
 
 if __name__ == "__main__":
     key = sys.argv[1]
