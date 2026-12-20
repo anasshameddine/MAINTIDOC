@@ -2,19 +2,23 @@ import maintidoc_anass.core.hf_compat  # noqa: F401
 
 import time
 from dataclasses import asdict
-from maintidoc_anass.orchestration import maintenance_agent
+
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from maintidoc_anass.core.store import get_client
+from maintidoc_anass.mcp_server.approval import issue_token
+from maintidoc_anass.mcp_server.client import MCPToolClient, MCPToolError
+from maintidoc_anass.orchestration import maintenance_agent
 from maintidoc_anass.orchestration.doc_agent import generate_answer
 from maintidoc_anass.orchestration.state import MaintiState
 from maintidoc_anass.orchestration.supervisor import detect_equipment, supervisor
 from maintidoc_anass.retrieval.hybrid import hybrid_search
 
-WORKERS = ("clarification", "documentation", "maintenance", "validation")
-_client = None
+WORKERS = ("clarification", "documentation", "maintenance", "validation", "creation")
+_client = None  # Qdrant
+_tools = None   # client MCP
 
 
 def _get_client():
@@ -22,6 +26,23 @@ def _get_client():
     if _client is None:
         _client = get_client()
     return _client
+
+
+def _get_tools() -> MCPToolClient:
+    global _tools
+    if _tools is None:
+        _tools = MCPToolClient()
+    return _tools
+
+
+def close_resources() -> None:
+    global _client, _tools
+    if _tools is not None:
+        _tools.close()
+        _tools = None
+    if _client is not None:
+        _client.close()
+        _client = None
 
 
 def clarification_node(state: MaintiState) -> dict:
@@ -60,7 +81,7 @@ def documentation_node(state: MaintiState) -> dict:
 
 def maintenance_node(state: MaintiState) -> dict:
     result = maintenance_agent.run(
-        state["question"], state["equipment"], state["intent"],
+        _get_tools(), state["question"], state["equipment"], state["intent"],
         state.get("doc_answer") or "", state.get("doc_refused", False), state.get("sources", []),
     )
     return {
@@ -69,7 +90,7 @@ def maintenance_node(state: MaintiState) -> dict:
         "duplicate": result["duplicate"],
         "ticket_draft": result["draft"],
         "trace": [
-            f"maintenance : {len(result['history'])} antecedent(s), "
+            f"maintenance (MCP) : {len(result['history'])} antecedent(s), "
             f"{len(result['open_tickets'])} ticket(s) ouvert(s), "
             f"doublon={'oui' if result['duplicate'] else 'non'}, "
             f"brouillon={'oui' if result['draft'] else 'non'}"
@@ -77,14 +98,29 @@ def maintenance_node(state: MaintiState) -> dict:
     }
 
 
-
 def validation_node(state: MaintiState) -> dict:
     decision = interrupt({"type": "validation", "ticket": state["ticket_draft"]})
     approved = str(decision).strip().lower() in {"oui", "o", "yes", "valider"}
-    return {
+    update = {
         "approved": approved,
         "trace": [f"validation humaine : {'acceptee' if approved else 'refusee'}"],
     }
+    if approved:
+        # le jeton est emis ici, par l'application, apres le clic humain ; il est lie au contenu valide
+        update["approval_token"] = issue_token(
+            state["ticket_draft"], approved_by=state.get("user", "inconnu")
+        )
+    return update
+
+
+def creation_node(state: MaintiState) -> dict:
+    arguments = {**state["ticket_draft"], "approval_token": state["approval_token"]}
+    try:
+        result = _get_tools().call("create_ticket", arguments)
+    except MCPToolError as error:
+        return {"ticket_error": str(error), "trace": [f"creation (MCP) : echec ({error})"]}
+    status = "cree" if result["created"] else "deja cree (rejeu)"
+    return {"ticket_id": result["ticket_id"], "trace": [f"creation (MCP) : {result['ticket_id']} {status}"]}
 
 
 def final_node(state: MaintiState) -> dict:
@@ -101,8 +137,12 @@ def final_node(state: MaintiState) -> dict:
             parts.append("Aucun antecedent enregistre pour ce composant.")
         if state.get("duplicate"):
             parts.append("Un ticket ouvert existe deja sur ce composant : pas de nouveau ticket.")
-        if state.get("ticket_draft"):
-            parts.append("Ticket : " + ("valide, creation via MCP (ticket 4)" if state.get("approved") else "non cree (refuse)"))
+        if state.get("ticket_id"):
+            parts.append(f"Ticket : {state['ticket_id']} cree (valide par {state.get('user', 'inconnu')})")
+        elif state.get("ticket_error"):
+            parts.append(f"Ticket : echec de creation ({state['ticket_error']})")
+        elif state.get("ticket_draft"):
+            parts.append("Ticket : non cree (refuse)")
         text = "\n".join(parts)
     return {"final_answer": text, "trace": ["final"]}
 
@@ -114,6 +154,7 @@ def build_graph():
     g.add_node("documentation", documentation_node)
     g.add_node("maintenance", maintenance_node)
     g.add_node("validation", validation_node)
+    g.add_node("creation", creation_node)
     g.add_node("final", final_node)
 
     g.add_edge(START, "superviseur")
@@ -126,10 +167,10 @@ def build_graph():
     return g.compile(checkpointer=InMemorySaver())
 
 
-def run(graph, thread: str, question: str, groups: list[str], answers: list[str]) -> None:
+def run(graph, thread: str, question: str, groups: list[str], answers: list[str], user: str = "demo") -> None:
     config = {"configurable": {"thread_id": thread}}
     print(f"\n=== {question}  (groupes : {groups})")
-    result = graph.invoke({"question": question, "groups": groups}, config)
+    result = graph.invoke({"question": question, "groups": groups, "user": user}, config)
     while "__interrupt__" in result:
         payload = result["__interrupt__"][0].value
         reply = answers.pop(0)
@@ -142,16 +183,7 @@ def run(graph, thread: str, question: str, groups: list[str], answers: list[str]
 
 if __name__ == "__main__":
     graph = build_graph()
-    tech, resp = ["technicien"], ["responsable"]
-    run(graph, "t1", "Que signifie le code AL-01 sur la baie SAN ?", tech, [])
-    run(graph, "t2", "Que signifie le code AL-01 ?", tech, ["l'onduleur"])
-    run(graph, "t3", "Le disque B03 est en defaut, que faire ?", tech, ["oui"])
-    run(graph, "t4", "Le module B2 a-t-il un antecedent ?", tech, [])
-    run(graph, "t5", "Quelle est la marque des batteries de l'onduleur ?", tech, [])
-    run(graph, "t6", "Sur la baie SAN, quand faut-il escalader une alerte critique ?", resp, [])
-    run(graph, "t7", "Sur la baie SAN, quand faut-il escalader une alerte critique ?", tech, [])
-    run(graph, "t8", "Quels sont les antecedents de la baie SAN ?", tech, [])
-    run(graph, "t9", "Le module B3 a-t-il un antecedent ?", tech, [])
-    run(graph, "t10", "Quelque chose ne va pas", tech, ["je ne sais pas", "aucune idee"])    
-    if _client is not None:
-        _client.close()
+    try:
+        run(graph, "demo", "Le capteur T1 est en panne, que faire ?", ["technicien"], ["oui"])
+    finally:
+        close_resources()

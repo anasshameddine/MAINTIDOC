@@ -67,6 +67,8 @@ def supervisor(state: MaintiState) -> dict:
         nxt = "maintenance"
     elif state.get("ticket_draft") and state.get("approved") is None:
         nxt = "validation"
+    elif state.get("approved") and not state.get("ticket_id") and not state.get("ticket_error"):
+        nxt = "creation"
     else:
         nxt = "final"
 

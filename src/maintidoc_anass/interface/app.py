@@ -11,7 +11,7 @@ from langgraph.types import Command
 from maintidoc_anass.orchestration import graph as graph_module
 
 GRAPH = graph_module.build_graph()
-atexit.register(lambda: graph_module._client and graph_module._client.close())
+atexit.register(graph_module.close_resources)
 
 PROFILES = {"Technicien": ["technicien"], "Responsable": ["responsable"]}
 EXAMPLES = [
@@ -163,18 +163,27 @@ def send(message, image, profile, history, session):
     if session["pending"]:  # reponse a une clarification / validation, tapee a la main
         return _advance(session, history, Command(resume=message))
     session = {"thread": uuid.uuid4().hex, "pending": None}
-    payload = {"question": message, "groups": PROFILES[profile], "image_path": image}
+    payload = {"question": message, "groups": PROFILES[profile],
+               "image_path": image, "user": profile.lower()}
     return _advance(session, history, payload)
 
 
 def choose(answer: str, history, session):
+    if not session.get("pending"):  # double-clic ou bouton perime : on ignore
+        return _view(session, history)
     history = history + [{"role": "user", "content": answer}]
     return _advance(session, history, Command(resume=answer))
-
 
 def reset():
     return _view({"thread": None, "pending": None}, [], "")
 
+def open_tickets_md() -> str:
+    tools = graph_module._get_tools()
+    lines = []
+    for equipment in ("SAN-LAB-2000", "UPS-LAB-3000"):
+        for t in tools.call("get_open_tickets", {"equipment_id": equipment})["tickets"]:
+            lines.append(f"- **{t['ticket_id']}** · `{equipment}` · {t['title']}")
+    return "\n".join(lines) or "*Aucun ticket ouvert.*"
 
 blocks_kwargs = {} if THEME_IN_LAUNCH else {"theme": THEME, "css": CSS}
 with gr.Blocks(title="MaintiDoc", analytics_enabled=False, **blocks_kwargs) as demo:
@@ -208,10 +217,15 @@ with gr.Blocks(title="MaintiDoc", analytics_enabled=False, **blocks_kwargs) as d
                 sources=["upload"], height=160,
             )
             reset_btn = gr.Button("🧹 Nouvelle conversation")
+            with gr.Accordion("🎫 Tickets ouverts", open=False):
+                tickets_md = gr.Markdown()
+                refresh_btn = gr.Button("Actualiser", size="sm")
             with gr.Accordion("🔍 Trace du graphe", open=False):
                 trace_box = gr.Textbox(lines=8, interactive=False, show_label=False)
 
     outs = [chatbot, session, trace_box, row_clar, row_valid, textbox, image]
+    refresh_btn.click(open_tickets_md, None, tickets_md)
+    demo.load(open_tickets_md, None, tickets_md)   
     textbox.submit(send, [textbox, image, profile, chatbot, session], outs)
     send_btn.click(send, [textbox, image, profile, chatbot, session], outs)
     reset_btn.click(reset, None, outs)

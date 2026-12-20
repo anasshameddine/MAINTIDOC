@@ -1,8 +1,12 @@
 import maintidoc_anass.core.hf_compat  # noqa: F401
 
+import os
+import shutil
+import sqlite3
 import sys
 import time
 import uuid
+from pathlib import Path
 
 from langgraph.types import Command
 
@@ -10,13 +14,25 @@ from maintidoc_anass.orchestration import graph as graph_module
 
 TECH, RESP = ["technicien"], ["responsable"]
 SAN, UPS = "SAN-LAB-2000", "UPS-LAB-3000"
+TEST_DB = Path("data/test_scenarios.db")
+
+
+def prepare_test_db() -> None:
+    """Copie de la vraie base (avec l'historique), videe de ses tickets et de son audit."""
+    shutil.copy("data/maintenance.db", TEST_DB)
+    con = sqlite3.connect(TEST_DB)
+    con.execute("DELETE FROM tickets")
+    con.execute("DELETE FROM audit")
+    con.commit()
+    con.close()
+    os.environ["MAINTIDOC_DB"] = str(TEST_DB)  # herite par le serveur MCP
 
 
 def play(graph, question, groups, answers):
     config = {"configurable": {"thread_id": uuid.uuid4().hex}}
     pending = list(answers)
     interrupts = []
-    result = graph.invoke({"question": question, "groups": groups}, config)
+    result = graph.invoke({"question": question, "groups": groups, "user": "test"}, config)
     while "__interrupt__" in result:
         interrupts.append(result["__interrupt__"][0].value["type"])
         result = graph.invoke(Command(resume=pending.pop(0)), config)
@@ -44,15 +60,20 @@ SCENARIOS = [
         ("equipement UPS", lambda r: r["equipment"] == UPS),
         ("source ALARM-TAB-02", lambda r: has_source(r, "ALARM-TAB-02")),
     ]),
-    ("Incident B03 : ticket valide", "Le disque B03 est en defaut, que faire ?", TECH, ["oui"], [
-        ("une validation demandee", lambda r: r["interrupts"] == ["validation"]),
-        ("brouillon de ticket", lambda r: r.get("ticket_draft") is not None),
-        ("ticket approuve", lambda r: r.get("approved") is True),
-        ("antecedent INC-117", lambda r: any(h["ticket_id"] == "INC-117" for h in r["history"])),
-    ]),
     ("Incident B03 : ticket refuse", "Le disque B03 est en defaut, que faire ?", TECH, ["non"], [
         ("ticket refuse", lambda r: r.get("approved") is False),
-        ("aucune creation annoncee", lambda r: "valide" not in r["final_answer"].lower().split("ticket :")[-1]),
+        ("aucun ticket cree", lambda r: not r.get("ticket_id")),
+        ("aucun jeton emis", lambda r: not r.get("approval_token")),
+    ]),
+    ("Incident B03 : ticket valide et cree via MCP", "Le disque B03 est en defaut, que faire ?", TECH, ["oui"], [
+        ("une validation demandee", lambda r: r["interrupts"] == ["validation"]),
+        ("antecedent INC-117", lambda r: any(h["ticket_id"] == "INC-117" for h in r["history"])),
+        ("ticket TCK cree", lambda r: (r.get("ticket_id") or "").startswith("TCK-")),
+    ]),
+    ("Incident B03 encore : doublon detecte", "Le disque B03 est en defaut, que faire ?", TECH, [], [
+        ("aucune pause", lambda r: r["interrupts"] == []),
+        ("doublon", lambda r: r.get("duplicate") is True),
+        ("pas de nouveau ticket", lambda r: not r.get("ticket_draft") and not r.get("ticket_id")),
     ]),
     ("Question hors corpus : refus", "Quelle est la marque des batteries de l'onduleur ?", TECH, [], [
         ("refus", lambda r: r.get("doc_refused") is True),
@@ -76,33 +97,42 @@ SCENARIOS = [
         ("exactement 2 clarifications", lambda r: r["interrupts"] == ["clarification", "clarification"]),
         ("equipement non identifie", lambda r: r["final_answer"].startswith("Equipement non identifie")),
     ]),
-    ("Incident sans procedure : brouillon quand meme", "Le capteur T1 est en panne, que faire ?", TECH, ["oui"], [
+    ("Incident sans procedure : ticket cree", "Le capteur T1 est en panne, que faire ?", TECH, ["oui"], [
         ("equipement UPS", lambda r: r["equipment"] == UPS),
-        ("brouillon propose", lambda r: r.get("ticket_draft") is not None),
+        ("ticket TCK cree", lambda r: (r.get("ticket_id") or "").startswith("TCK-")),
     ]),
 ]
 
 if __name__ == "__main__":
+    prepare_test_db()
     graph = graph_module.build_graph()
     failures = 0
-    for name, question, groups, answers, checks in SCENARIOS:
-        start = time.time()
-        try:
-            result = play(graph, question, groups, answers)
-            failed = [desc for desc, check in checks if not check(result)]
-            if result["steps"] > 8:
-                failed.append("limite de pas depassee")
-        except Exception as error:  # un scenario qui plante est un echec, pas un arret
-            result, failed = {}, [f"exception : {type(error).__name__} {error}"]
-        status = "PASS" if not failed else "FAIL"
-        failures += bool(failed)
-        print(f"{status} | {time.time() - start:4.1f} s | {name}")
-        for desc in failed:
-            print(f"        - {desc}")
-        if failed and result.get("final_answer"):
-            print("        reponse :", result["final_answer"].replace("\n", " / ")[:300])
+    try:
+        for name, question, groups, answers, checks in SCENARIOS:
+            start = time.time()
+            try:
+                result = play(graph, question, groups, answers)
+                failed = [desc for desc, check in checks if not check(result)]
+                if result["steps"] > 8:
+                    failed.append("limite de pas depassee")
+            except Exception as error:  # un scenario qui plante est un echec, pas un arret
+                result, failed = {}, [f"exception : {type(error).__name__} {error}"]
+            status = "PASS" if not failed else "FAIL"
+            failures += bool(failed)
+            print(f"{status} | {time.time() - start:4.1f} s | {name}")
+            for desc in failed:
+                print(f"        - {desc}")
+            if failed and result.get("final_answer"):
+                print("        reponse :", result["final_answer"].replace("\n", " / ")[:300])
+    finally:
+        graph_module.close_resources()
+
+    con = sqlite3.connect(TEST_DB)
+    tickets = con.execute("SELECT ticket_id, equipment_id, approved_by FROM tickets").fetchall()
+    audit = con.execute("SELECT tool, outcome, COUNT(*) FROM audit GROUP BY tool, outcome").fetchall()
+    con.close()
+    print("\ntickets crees dans la base de test :", tickets)
+    print("audit :", audit)
     total = len(SCENARIOS)
     print(f"\n{total - failures}/{total} scenarios reussis")
-    if graph_module._client is not None:
-        graph_module._client.close()
     sys.exit(1 if failures else 0)

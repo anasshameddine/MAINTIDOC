@@ -1,7 +1,7 @@
 import operator
 from typing import Annotated, Literal, TypedDict
 
-Route = Literal["clarification", "documentation", "maintenance", "validation", "final"]
+Route = Literal["clarification", "documentation", "maintenance", "validation", "creation", "final"]
 Intent = Literal["question", "incident", "history"]
 
 
@@ -16,6 +16,7 @@ class MaintiState(TypedDict, total=False):
     # entree
     question: str
     groups: list[str]
+    user: str
     image_path: str | None
     # contexte compris par le superviseur
     equipment: str | None
@@ -31,7 +32,11 @@ class MaintiState(TypedDict, total=False):
     open_tickets: list[dict]
     duplicate: bool
     ticket_draft: TicketDraft | None
+    # validation humaine et creation
     approved: bool | None
+    approval_token: str | None  # emis par l'application, jamais par un agent
+    ticket_id: str | None
+    ticket_error: str | None
     # controle
     steps: int
     next: Route
