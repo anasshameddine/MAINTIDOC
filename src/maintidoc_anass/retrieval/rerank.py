@@ -19,10 +19,16 @@ def _get() -> CrossEncoder:
     return _model
 
 
+def _passage(h: Hit) -> str:
+    """Texte vu par le reranker : sans la description VLM (longue et bruitee)."""
+    text = h.content.split(" | Description automatique")[0]
+    return f"{h.equipment_id} - {text}"
+
+
 def rerank(query: str, hits: list[Hit], top: int = 5) -> list[Hit]:
     if not hits:
         return []
-    pairs = [(query, f"{h.equipment_id} - {h.content}") for h in hits]
+    pairs = [(query, _passage(h)) for h in hits]
     scores = _get().predict(pairs)
     ranked = sorted(zip(hits, scores), key=lambda x: x[1], reverse=True)[:top]
     return [
