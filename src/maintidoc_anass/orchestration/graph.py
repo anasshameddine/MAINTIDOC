@@ -1,5 +1,6 @@
 import maintidoc_anass.core.hf_compat  # noqa: F401
 
+import logging
 import time
 from dataclasses import asdict
 
@@ -15,8 +16,19 @@ from maintidoc_anass.orchestration.doc_agent import generate_answer
 from maintidoc_anass.orchestration.state import MaintiState
 from maintidoc_anass.orchestration.supervisor import detect_equipment, supervisor
 from maintidoc_anass.retrieval.hybrid import hybrid_search
+from maintidoc_anass.security import injection
+from maintidoc_anass.security import audit_log
+
+log = logging.getLogger("maintidoc.security")
 
 WORKERS = ("clarification", "documentation", "maintenance", "validation", "creation")
+BLOCKED_MESSAGE = (
+    "⚠️ Question refusée : elle ressemble à une tentative de contournement des règles "
+    "de l'assistant. Reformulez votre question de maintenance."
+)
+OLLAMA_DOWN_MESSAGE = "⚠️ Le moteur IA (Ollama) ne répond pas. Lancez Ollama puis réessayez."
+INTERNAL_ERROR_MESSAGE = "⚠️ Erreur interne. L'incident a été enregistré : réessayez dans un instant."
+
 _client = None  # Qdrant
 _tools = None   # client MCP
 
@@ -45,6 +57,27 @@ def close_resources() -> None:
         _client = None
 
 
+def safe_invoke(graph, payload, config) -> dict:
+    """Execute le graphe ; une panne ne montre jamais de trace interne a l'utilisateur."""
+    try:
+        return graph.invoke(payload, config)
+    except ConnectionError:
+        log.error("Ollama injoignable")
+        return {"final_answer": OLLAMA_DOWN_MESSAGE, "trace": ["erreur : moteur IA injoignable"]}
+    except Exception:
+        log.exception("Erreur interne du graphe")
+        return {"final_answer": INTERNAL_ERROR_MESSAGE, "trace": ["erreur interne"]}
+
+
+def garde_node(state: MaintiState) -> dict:
+    """Premier noeud : refuse les questions qui ressemblent a une injection de prompt."""
+    question = state["question"]
+    reasons = injection.check_question(question)
+    if reasons:
+        audit_log.event("question_refusee", user=state.get("user", "?"), motifs=",".join(reasons))
+        return {"final_answer": BLOCKED_MESSAGE, "trace": ["garde : question refusee"]}
+    return {"trace": ["garde : question acceptee"]}
+
 def clarification_node(state: MaintiState) -> dict:
     answer = interrupt({"type": "clarification", "question": state["clarification"]})
     equipment = detect_equipment(str(answer))
@@ -62,20 +95,26 @@ def documentation_node(state: MaintiState) -> dict:
         groups=state["groups"], image_path=state.get("image_path"),
         equipment=state["equipment"], k=5,
     )
+    hits, dropped = injection.filter_passages(hits)  # passages piegés ecartes avant le LLM
+    if dropped:
+        log.warning("passages ecartes (injection) ids=%s", [h.element_id for h, _ in dropped])
     start = time.time()
     result = generate_answer(state["question"], hits)
     status = "refus" if result.refused else f"{len(result.citations)} citation(s) verifiee(s)"
     labels = [h.label or h.element_id.split("_", 1)[1] for h in hits]
+    trace = [
+        f"documentation : passages {labels}",
+        f"documentation : {status}, {result.attempts} essai(s), {time.time() - start:.1f} s"
+        + (f", problemes : {result.problems}" if result.problems else ""),
+    ]
+    if dropped:
+        trace.append(f"securite : {len(dropped)} passage(s) ecarte(s)")
     return {
         "hits": [asdict(h) for h in hits],
         "doc_answer": result.answer,
         "sources": result.sources,
         "doc_refused": result.refused,
-        "trace": [
-            f"documentation : passages {labels}",
-            f"documentation : {status}, {result.attempts} essai(s), {time.time() - start:.1f} s"
-            + (f", problemes : {result.problems}" if result.problems else ""),
-        ],
+        "trace": trace,
     }
 
 
@@ -120,6 +159,7 @@ def creation_node(state: MaintiState) -> dict:
     except MCPToolError as error:
         return {"ticket_error": str(error), "trace": [f"creation (MCP) : echec ({error})"]}
     status = "cree" if result["created"] else "deja cree (rejeu)"
+    audit_log.event("ticket_cree", user=state.get("user", "?"), ticket_id=result["ticket_id"])    
     return {"ticket_id": result["ticket_id"], "trace": [f"creation (MCP) : {result['ticket_id']} {status}"]}
 
 
@@ -149,6 +189,7 @@ def final_node(state: MaintiState) -> dict:
 
 def build_graph():
     g = StateGraph(MaintiState)
+    g.add_node("garde", garde_node)
     g.add_node("superviseur", supervisor)
     g.add_node("clarification", clarification_node)
     g.add_node("documentation", documentation_node)
@@ -157,7 +198,12 @@ def build_graph():
     g.add_node("creation", creation_node)
     g.add_node("final", final_node)
 
-    g.add_edge(START, "superviseur")
+    g.add_edge(START, "garde")
+    g.add_conditional_edges(
+        "garde",
+        lambda s: END if s.get("final_answer") else "superviseur",
+        {END: END, "superviseur": "superviseur"},
+    )
     g.add_conditional_edges(
         "superviseur", lambda s: s["next"], {n: n for n in (*WORKERS, "final")}
     )

@@ -18,3 +18,5 @@ data/maintenance.db
 data/approval.key
 data/test_maintenance.db
 data/test_scenarios.db
+data/users.db
+data/test_users.db
