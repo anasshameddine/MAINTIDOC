@@ -38,10 +38,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("query")
     parser.add_argument("--equipment")
+    parser.add_argument("--groups", nargs="+", required=True)
     args = parser.parse_args()
 
     client = get_client()
-    candidates = hybrid_search(client, args.query, equipment=args.equipment, k=20)
+    candidates = hybrid_search(
+        client, args.query, groups=args.groups, equipment=args.equipment, k=20
+    )
     start = time.time()
     top = rerank(args.query, candidates, top=5)
     print(f"{len(candidates)} candidats rerankes en {time.time() - start:.1f} s")

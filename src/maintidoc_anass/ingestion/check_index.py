@@ -2,6 +2,7 @@ from collections import Counter
 
 from maintidoc_anass.core.embed import embed_texts
 from maintidoc_anass.core.store import TEXT_COLLECTION, equipment_filter, get_client
+from maintidoc_anass.core.access import build_filter
 
 IMAGE_COLLECTION = "maintidoc_image"
 
@@ -29,10 +30,12 @@ if __name__ == "__main__":
     points = client.scroll(TEXT_COLLECTION, limit=500, with_payload=True)[0]
     pl = [p.payload for p in points]
 
-    check("115 points texte", len(pl) == 115, f"({len(pl)})")
+    check("118 points texte (115 manuels + 3 restreints)", len(pl) == 118, f"({len(pl)})")
     by_eq = Counter(p["equipment_id"] for p in pl)
-    check("57 SAN + 58 UPS", dict(by_eq) == {"SAN-LAB-2000": 57, "UPS-LAB-3000": 58}, str(dict(by_eq)))
+    check("60 SAN + 58 UPS", dict(by_eq) == {"SAN-LAB-2000": 60, "UPS-LAB-3000": 58}, str(dict(by_eq)))
     check("element_id uniques", len({p["element_id"] for p in pl}) == len(pl))
+    restricted = [p for p in pl if p["access_groups"] == ["responsable"]]
+    check("3 elements reserves aux responsables", len(restricted) == 3, f"({len(restricted)})")
     check(
         "champs obligatoires remplis",
         all(p["content"].strip() and p["page"] >= 1 and p["access_groups"] and p["revision"] for p in pl),
@@ -51,12 +54,15 @@ if __name__ == "__main__":
     )
     n_img = client.count(IMAGE_COLLECTION).count
     check("10 points image", n_img == 10, f"({n_img})")
+    n_tech = client.count(TEXT_COLLECTION, count_filter=build_filter(["technicien"]), exact=True).count
+    check("technicien : 115 points visibles", n_tech == 115, f"({n_tech})")
 
     print()
     for equipment, question, expected, max_rank in CASES:
         qvec = embed_texts([question])[0]
         hits = client.query_points(
-            TEXT_COLLECTION, query=qvec, limit=max_rank, query_filter=equipment_filter(equipment)
+            TEXT_COLLECTION, query=qvec, limit=max_rank,
+            query_filter=build_filter(["technicien"], equipment),
         ).points
         labels = [h.payload["label"] for h in hits]
         found = [i + 1 for i, lab in enumerate(labels) if lab in expected]
@@ -64,4 +70,3 @@ if __name__ == "__main__":
 
     print(f"\n{sum(results)}/{len(results)} controles reussis")
     client.close()
-    
