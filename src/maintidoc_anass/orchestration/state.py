@@ -18,6 +18,7 @@ class MaintiState(TypedDict, total=False):
     groups: list[str]
     user: str
     image_path: str | None
+    lang: str  # "fr" ou "en", detectee a la premiere question
     # contexte compris par le superviseur
     equipment: str | None
     intent: Intent

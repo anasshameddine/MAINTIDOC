@@ -10,6 +10,8 @@ import uuid
 import gradio as gr
 from langgraph.types import Command
 
+from maintidoc_anass.core.lang import detect_lang
+from maintidoc_anass.interface.i18n import UI, classify
 from maintidoc_anass.orchestration import graph as graph_module
 from maintidoc_anass.security import users
 from maintidoc_anass.security import audit_log
@@ -22,13 +24,14 @@ EXAMPLES = [
     "Que signifie le code AL-01 ?",
     "Le disque B03 est en défaut, que faire ?",
     "Quels sont les antécédents de la baie SAN ?",
-    "Sur la baie SAN, quand faut-il escalader une alerte critique ?",
-    "Quelle est la marque des batteries de l'onduleur ?",
+    "What does alarm AL-01 mean on the UPS?",
+    "Sensor T1 failed, what should I do?",
 ]
 PLACEHOLDER = (
-    "### ⚙️ Posez une question de maintenance\n"
-    "Je réponds **uniquement à partir des manuels**, avec la source de chaque information.\n\n"
-    "*Aucun ticket n'est créé sans votre validation.*"
+    "### ⚙️ Posez une question de maintenance · Ask a maintenance question\n"
+    "Je réponds **uniquement à partir des manuels**, avec la source de chaque information. "
+    "*I only answer from the manuals, with sources.*\n\n"
+    "*Aucun ticket n'est créé sans votre validation · No ticket without your approval.*"
 )
 
 HERO = """
@@ -37,7 +40,7 @@ HERO = """
     <div class="leds"><span class="led g"></span><span class="led o"></span><span class="led r"></span></div>
     <div>
       <h1>Mainti<span>Doc</span></h1>
-      <p>Assistant de maintenance multimodal · sources citées · validation humaine avant tout ticket</p>
+      <p>Assistant de maintenance multimodal · FR / EN · sources citées · validation humaine avant tout ticket</p>
     </div>
   </div>
   <div class="pills">
@@ -217,6 +220,43 @@ CHATBOT_KWARGS = (
 )
 THEME_IN_LAUNCH = "theme" in inspect.signature(gr.Blocks.launch).parameters
 
+AUTH_MESSAGE = """
+<style>
+  .lg-wrap {text-align:center; padding:6px 0 4px;}
+  .lg-leds {display:flex; justify-content:center; gap:9px; margin-bottom:14px;}
+  .lg-led {width:13px; height:13px; border-radius:50%;}
+  .lg-led.g {background:#22c55e; box-shadow:0 0 12px #22c55e;}
+  .lg-led.o {background:#f59e0b; box-shadow:0 0 12px #f59e0b; animation:lgpulse 1.8s infinite;}
+  .lg-led.r {background:#ef4444; box-shadow:0 0 12px #ef4444; opacity:.35;}
+  @keyframes lgpulse {0%,100% {opacity:1;} 50% {opacity:.3;}}
+  .lg-title {margin:0; font-size:2.6rem; font-weight:800; letter-spacing:.5px; color:#f3f6f9;}
+  .lg-title span {background:linear-gradient(90deg,#22d3ee,#3b82f6); -webkit-background-clip:text;
+    background-clip:text; color:transparent;}
+  .lg-sub {margin:6px 0 0; color:#8fa3b8; font-size:.95rem;}
+  .lg-pills {display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:16px 0 6px;}
+  .lg-pill {font-size:.74rem; padding:5px 12px; border-radius:999px; color:#bfe9ff;
+    background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.28);}
+  .lg-lock {margin-top:14px; font-size:.8rem; color:#fde68a; padding:8px 12px; border-radius:10px;
+    background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.3);}
+  .gradio-container {
+    background: radial-gradient(circle at 15% 0%, rgba(6,182,212,.16), transparent 45%),
+                radial-gradient(circle at 85% 100%, rgba(245,158,11,.12), transparent 40%),
+                #0a1018 !important;
+  }
+</style>
+<div class="lg-wrap">
+  <div class="lg-leds"><span class="lg-led g"></span><span class="lg-led o"></span><span class="lg-led r"></span></div>
+  <h1 class="lg-title">Mainti<span>Doc</span></h1>
+  <p class="lg-sub">Assistant de maintenance intelligent · FR / EN<br>Intelligent maintenance assistant</p>
+  <div class="lg-pills">
+    <span class="lg-pill">📎 Sources citées</span>
+    <span class="lg-pill">🧠 IA locale</span>
+    <span class="lg-pill">🛡️ Accès par rôle</span>
+    <span class="lg-pill">✅ Validation humaine</span>
+  </div>
+  <div class="lg-lock">🔐 Accès réservé aux techniciens et responsables · Restricted access</div>
+</div>
+"""
 
 # ---------- authentification ----------
 def check_login(username: str, password: str) -> bool:
@@ -258,20 +298,22 @@ def user_card(request: gr.Request) -> str:
 
 # ---------- mise en forme ----------
 def pretty(text: str) -> str:
-    """Met en forme la reponse du graphe (texte brut) en markdown."""
+    """Met en forme la reponse du graphe (texte brut) en markdown, en francais ou en anglais."""
     out = []
     for line in text.split("\n"):
+        kind, rest = classify(line)
         match = re.match(r"\[([^\]]+)\]\s*(.*)", line)
         if match:
             out.append(f"`{match.group(1)}` {match.group(2)}".rstrip())
-        elif line.startswith("Sources :"):
-            out.append("📎 **Sources** — " + line.removeprefix("Sources : "))
-        elif line.startswith("Antecedent "):
-            out.append("🕘 **Antécédent** " + line.removeprefix("Antecedent "))
-        elif line.startswith("Ticket :"):
-            out.append("🎫 **Ticket** — " + line.removeprefix("Ticket : "))
-        elif line.startswith("Un ticket ouvert"):
-            out.append("⚠️ " + line)
+        elif kind == "sources":
+            out.append("📎 **Sources** — " + rest)
+        elif kind == "history":
+            label = "Antécédent" if line.startswith("Antecedent") else "History"
+            out.append(f"🕘 **{label}** " + rest)
+        elif kind == "ticket":
+            out.append("🎫 **Ticket** — " + rest)
+        elif kind == "duplicate":
+            out.append("⚠️ " + rest)
         else:
             out.append(line)
     return "\n\n".join(out)
@@ -283,17 +325,21 @@ def _assistant(text: str) -> dict:
 
 def _view(session: dict, history: list, trace: str = ""):
     pending = session["pending"]
+    t = UI[session.get("lang", "fr")]
     return (
         history, session, trace,
         gr.update(visible=pending == "clarification"),
         gr.update(visible=pending == "validation"),
         "",    # vide la zone de saisie
         None,  # vide la photo
+        gr.update(value=t["btn_san"]), gr.update(value=t["btn_ups"]),
+        gr.update(value=t["btn_yes"]), gr.update(value=t["btn_no"]),
     )
 
 
 def _advance(session: dict, history: list, payload):
     result = graph_module.safe_invoke(GRAPH, payload, {"configurable": {"thread_id": session["thread"]}})
+    t = UI[session.get("lang", "fr")]
     trace = ""
     if "__interrupt__" in result:
         info = result["__interrupt__"][0].value
@@ -301,12 +347,12 @@ def _advance(session: dict, history: list, payload):
         if info["type"] == "clarification":
             history.append(_assistant("🤔 " + info["question"]))
         else:
-            t = info["ticket"]
+            d = info["ticket"]
             history.append(_assistant(
-                f"🎫 **Brouillon de ticket** · `{t['equipment_id']}`\n\n"
-                f"**Titre** — {t['title']}\n\n**Description** — {t['description']}\n\n"
-                f"**Sources** — {' ; '.join(t['sources']) or '-'}\n\n"
-                "**Valider la création de ce ticket ?**"
+                f"🎫 **{t['draft_title']}** · `{d['equipment_id']}`\n\n"
+                f"**{t['title']}** — {d['title']}\n\n**{t['description']}** — {d['description']}\n\n"
+                f"**{t['sources']}** — {' ; '.join(d['sources']) or '-'}\n\n"
+                f"**{t['validate_q']}**"
             ))
     else:
         session["pending"] = None
@@ -325,7 +371,7 @@ def send(message, image, history, session, request: gr.Request):
     history = history + [{"role": "user", "content": message + (" 📷" if image else "")}]
     if session["pending"]:  # reponse a une clarification / validation, tapee a la main
         return _advance(session, history, Command(resume=message))
-    session = {"thread": uuid.uuid4().hex, "pending": None}
+    session = {"thread": uuid.uuid4().hex, "pending": None, "lang": detect_lang(message)}
     payload = {"question": message, "groups": user.groups,
                "image_path": image, "user": user.username}
     return _advance(session, history, payload)
@@ -346,7 +392,7 @@ def make_choose(answer: str):
 
 
 def reset():
-    return _view({"thread": None, "pending": None}, [], "")
+    return _view({"thread": None, "pending": None, "lang": "fr"}, [], "")
 
 
 def open_tickets_md() -> str:
@@ -355,29 +401,29 @@ def open_tickets_md() -> str:
     for equipment in ("SAN-LAB-2000", "UPS-LAB-3000"):
         for t in tools.call("get_open_tickets", {"equipment_id": equipment})["tickets"]:
             lines.append(f"- **{t['ticket_id']}** · `{equipment}` · {t['title']}")
-    return "\n".join(lines) or "*Aucun ticket ouvert.*"
+    return "\n".join(lines) or "*Aucun ticket ouvert · No open tickets.*"
 
 
 # ---------- interface ----------
 blocks_kwargs = {} if THEME_IN_LAUNCH else {"theme": THEME, "css": CSS}
 with gr.Blocks(title="MaintiDoc", analytics_enabled=False, **blocks_kwargs) as demo:
     gr.HTML(HERO)
-    session = gr.State({"thread": None, "pending": None})
+    session = gr.State({"thread": None, "pending": None, "lang": "fr"})
     with gr.Row():
         with gr.Column(scale=3):
             chatbot = gr.Chatbot(height=520, show_label=False, placeholder=PLACEHOLDER, **CHATBOT_KWARGS)
             with gr.Row(visible=False) as row_clar:
-                btn_san = gr.Button("🗄️ SAN-LAB-2000 · baie de stockage", elem_classes="btn-san")
-                btn_ups = gr.Button("🔋 UPS-LAB-3000 · onduleur", elem_classes="btn-ups")
+                btn_san = gr.Button(UI["fr"]["btn_san"], elem_classes="btn-san")
+                btn_ups = gr.Button(UI["fr"]["btn_ups"], elem_classes="btn-ups")
             with gr.Row(visible=False) as row_valid:
-                btn_yes = gr.Button("✅ Valider le ticket", elem_classes="btn-ok")
-                btn_no = gr.Button("✖ Refuser", elem_classes="btn-ko")
+                btn_yes = gr.Button(UI["fr"]["btn_yes"], elem_classes="btn-ok")
+                btn_no = gr.Button(UI["fr"]["btn_no"], elem_classes="btn-ko")
             with gr.Row():
                 textbox = gr.Textbox(
-                    placeholder="Posez votre question de maintenance…",
+                    placeholder="Posez votre question de maintenance… · Ask your maintenance question…",
                     show_label=False, scale=6, container=False,
                 )
-                send_btn = gr.Button("Envoyer ➤", scale=1, elem_classes="btn-send")
+                send_btn = gr.Button("Envoyer · Send ➤", scale=1, elem_classes="btn-send")
             with gr.Row():
                 chips = [gr.Button(text, size="sm", elem_classes="chip") for text in EXAMPLES]
         with gr.Column(scale=1, min_width=290):
@@ -394,7 +440,8 @@ with gr.Blocks(title="MaintiDoc", analytics_enabled=False, **blocks_kwargs) as d
             with gr.Accordion("🔍 Trace du graphe", open=False):
                 trace_box = gr.Textbox(lines=8, interactive=False, show_label=False)
 
-    outs = [chatbot, session, trace_box, row_clar, row_valid, textbox, image]
+    outs = [chatbot, session, trace_box, row_clar, row_valid, textbox, image,
+            btn_san, btn_ups, btn_yes, btn_no]
     demo.load(user_card, None, who_html)
     demo.load(open_tickets_md, None, tickets_md)
     refresh_btn.click(open_tickets_md, None, tickets_md)
@@ -407,6 +454,18 @@ with gr.Blocks(title="MaintiDoc", analytics_enabled=False, **blocks_kwargs) as d
         (btn_san, "SAN-LAB-2000"), (btn_ups, "UPS-LAB-3000"), (btn_yes, "oui"), (btn_no, "non"),
     ):
         button.click(make_choose(answer), [chatbot, session], outs)
+
+# Le message de connexion est impose ici, pour que `app.py` seul comme `run_all.py`
+# affichent la meme page, sans modifier run_all.py.
+_original_launch = demo.launch
+
+
+def _launch_with_login_page(*args, **kwargs):
+    kwargs["auth_message"] = AUTH_MESSAGE
+    return _original_launch(*args, **kwargs)
+
+
+demo.launch = _launch_with_login_page
 
 if __name__ == "__main__":
     launch_kwargs = {"theme": THEME, "css": CSS} if THEME_IN_LAUNCH else {}

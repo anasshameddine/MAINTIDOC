@@ -8,6 +8,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
+from maintidoc_anass.core.lang import detect_lang
 from maintidoc_anass.core.store import get_client
 from maintidoc_anass.mcp_server.approval import issue_token
 from maintidoc_anass.mcp_server.client import MCPToolClient, MCPToolError
@@ -22,12 +23,51 @@ from maintidoc_anass.security import audit_log
 log = logging.getLogger("maintidoc.security")
 
 WORKERS = ("clarification", "documentation", "maintenance", "validation", "creation")
-BLOCKED_MESSAGE = (
-    "⚠️ Question refusée : elle ressemble à une tentative de contournement des règles "
-    "de l'assistant. Reformulez votre question de maintenance."
-)
-OLLAMA_DOWN_MESSAGE = "⚠️ Le moteur IA (Ollama) ne répond pas. Lancez Ollama puis réessayez."
-INTERNAL_ERROR_MESSAGE = "⚠️ Erreur interne. L'incident a été enregistré : réessayez dans un instant."
+WARN = "\u26a0\ufe0f"
+
+# Tous les textes montres a l'utilisateur, par langue.
+TEXTS = {
+    "fr": {
+        "blocked": (
+            f"{WARN} Question refusée : elle ressemble à une tentative de contournement des règles "
+            "de l'assistant. Reformulez votre question de maintenance."
+        ),
+        "ollama_down": f"{WARN} Le moteur IA (Ollama) ne répond pas. Lancez Ollama puis réessayez.",
+        "internal_error": f"{WARN} Erreur interne. L'incident a été enregistré : réessayez dans un instant.",
+        "unknown_equipment": "Equipement non identifie : je ne peux pas repondre sans savoir s'il s'agit du SAN ou de l'onduleur.",
+        "sources": "Sources : ",
+        "history_line": "Antecedent {id} ({date}) {asset} : {note}",
+        "no_history": "Aucun antecedent enregistre pour ce composant.",
+        "duplicate": "Un ticket ouvert existe deja sur ce composant : pas de nouveau ticket.",
+        "ticket_created": "Ticket : {id} cree (valide par {user})",
+        "ticket_error": "Ticket : echec de creation ({error})",
+        "ticket_refused": "Ticket : non cree (refuse)",
+        "unknown_user": "inconnu",
+    },
+    "en": {
+        "blocked": (
+            f"{WARN} Question refused: it looks like an attempt to bypass the assistant's rules. "
+            "Please rephrase your maintenance question."
+        ),
+        "ollama_down": f"{WARN} The AI engine (Ollama) is not responding. Start Ollama and try again.",
+        "internal_error": f"{WARN} Internal error. The incident has been logged: please try again in a moment.",
+        "unknown_equipment": "Equipment not identified: I cannot answer without knowing whether it is the SAN or the UPS.",
+        "sources": "Sources: ",
+        "history_line": "History {id} ({date}) {asset}: {note}",
+        "no_history": "No history recorded for this component.",
+        "duplicate": "An open ticket already exists on this component: no new ticket.",
+        "ticket_created": "Ticket: {id} created (approved by {user})",
+        "ticket_error": "Ticket: creation failed ({error})",
+        "ticket_refused": "Ticket: not created (refused)",
+        "unknown_user": "unknown",
+    },
+}
+# compatibilite avec l'ancien code
+BLOCKED_MESSAGE = TEXTS["fr"]["blocked"]
+OLLAMA_DOWN_MESSAGE = TEXTS["fr"]["ollama_down"]
+INTERNAL_ERROR_MESSAGE = TEXTS["fr"]["internal_error"]
+
+APPROVE_WORDS = {"oui", "o", "yes", "y", "valider", "confirm", "approve"}
 
 _client = None  # Qdrant
 _tools = None   # client MCP
@@ -57,26 +97,40 @@ def close_resources() -> None:
         _client = None
 
 
+def _lang_of(graph, payload, config) -> str:
+    """Langue de la conversation : question en cours, sinon celle gardee dans l'etat."""
+    try:
+        if isinstance(payload, dict) and payload.get("question"):
+            return detect_lang(payload["question"])
+        return graph.get_state(config).values.get("lang", "fr")
+    except Exception:
+        return "fr"
+
+
 def safe_invoke(graph, payload, config) -> dict:
     """Execute le graphe ; une panne ne montre jamais de trace interne a l'utilisateur."""
     try:
         return graph.invoke(payload, config)
     except ConnectionError:
         log.error("Ollama injoignable")
-        return {"final_answer": OLLAMA_DOWN_MESSAGE, "trace": ["erreur : moteur IA injoignable"]}
+        return {"final_answer": TEXTS[_lang_of(graph, payload, config)]["ollama_down"],
+                "trace": ["erreur : moteur IA injoignable"]}
     except Exception:
         log.exception("Erreur interne du graphe")
-        return {"final_answer": INTERNAL_ERROR_MESSAGE, "trace": ["erreur interne"]}
+        return {"final_answer": TEXTS[_lang_of(graph, payload, config)]["internal_error"],
+                "trace": ["erreur interne"]}
 
 
 def garde_node(state: MaintiState) -> dict:
-    """Premier noeud : refuse les questions qui ressemblent a une injection de prompt."""
+    """Premier noeud : fixe la langue, puis refuse les questions qui ressemblent a une injection."""
     question = state["question"]
+    lang = state.get("lang") or detect_lang(question)
     reasons = injection.check_question(question)
     if reasons:
         audit_log.event("question_refusee", user=state.get("user", "?"), motifs=",".join(reasons))
-        return {"final_answer": BLOCKED_MESSAGE, "trace": ["garde : question refusee"]}
-    return {"trace": ["garde : question acceptee"]}
+        return {"final_answer": TEXTS[lang]["blocked"], "lang": lang, "trace": ["garde : question refusee"]}
+    return {"lang": lang, "trace": [f"garde : question acceptee ({lang})"]}
+
 
 def clarification_node(state: MaintiState) -> dict:
     answer = interrupt({"type": "clarification", "question": state["clarification"]})
@@ -95,11 +149,11 @@ def documentation_node(state: MaintiState) -> dict:
         groups=state["groups"], image_path=state.get("image_path"),
         equipment=state["equipment"], k=5,
     )
-    hits, dropped = injection.filter_passages(hits)  # passages piegés ecartes avant le LLM
+    hits, dropped = injection.filter_passages(hits)  # passages piegés écartés avant le LLM
     if dropped:
         log.warning("passages ecartes (injection) ids=%s", [h.element_id for h, _ in dropped])
     start = time.time()
-    result = generate_answer(state["question"], hits)
+    result = generate_answer(state["question"], hits, lang=state.get("lang"))
     status = "refus" if result.refused else f"{len(result.citations)} citation(s) verifiee(s)"
     labels = [h.label or h.element_id.split("_", 1)[1] for h in hits]
     trace = [
@@ -139,13 +193,13 @@ def maintenance_node(state: MaintiState) -> dict:
 
 def validation_node(state: MaintiState) -> dict:
     decision = interrupt({"type": "validation", "ticket": state["ticket_draft"]})
-    approved = str(decision).strip().lower() in {"oui", "o", "yes", "valider"}
+    approved = str(decision).strip().lower() in APPROVE_WORDS
     update = {
         "approved": approved,
         "trace": [f"validation humaine : {'acceptee' if approved else 'refusee'}"],
     }
     if approved:
-        # le jeton est emis ici, par l'application, apres le clic humain ; il est lie au contenu valide
+        # le jeton est émis ici, par l'application, après le clic humain ; il est lié au contenu validé
         update["approval_token"] = issue_token(
             state["ticket_draft"], approved_by=state.get("user", "inconnu")
         )
@@ -159,30 +213,33 @@ def creation_node(state: MaintiState) -> dict:
     except MCPToolError as error:
         return {"ticket_error": str(error), "trace": [f"creation (MCP) : echec ({error})"]}
     status = "cree" if result["created"] else "deja cree (rejeu)"
-    audit_log.event("ticket_cree", user=state.get("user", "?"), ticket_id=result["ticket_id"])    
+    audit_log.event("ticket_cree", user=state.get("user", "?"), ticket_id=result["ticket_id"])
     return {"ticket_id": result["ticket_id"], "trace": [f"creation (MCP) : {result['ticket_id']} {status}"]}
 
 
 def final_node(state: MaintiState) -> dict:
+    t = TEXTS[state.get("lang") or "fr"]
     if state.get("equipment") is None:
-        text = "Equipement non identifie : je ne peux pas repondre sans savoir s'il s'agit du SAN ou de l'onduleur."
+        text = t["unknown_equipment"]
     else:
         header = f"[{state['equipment']}]"
         parts = [f"{header} {state['doc_answer']}" if state.get("doc_answer") else header]
         if state.get("sources"):
-            parts.append("Sources : " + " ; ".join(state["sources"]))
+            parts.append(t["sources"] + " ; ".join(state["sources"]))
         for h in state.get("history") or []:
-            parts.append(f"Antecedent {h['ticket_id']} ({h['date']}) {h['asset']} : {h['note']}")
+            parts.append(t["history_line"].format(
+                id=h["ticket_id"], date=h["date"], asset=h["asset"], note=h["note"]))
         if state["intent"] == "history" and not state.get("history"):
-            parts.append("Aucun antecedent enregistre pour ce composant.")
+            parts.append(t["no_history"])
         if state.get("duplicate"):
-            parts.append("Un ticket ouvert existe deja sur ce composant : pas de nouveau ticket.")
+            parts.append(t["duplicate"])
         if state.get("ticket_id"):
-            parts.append(f"Ticket : {state['ticket_id']} cree (valide par {state.get('user', 'inconnu')})")
+            parts.append(t["ticket_created"].format(
+                id=state["ticket_id"], user=state.get("user", t["unknown_user"])))
         elif state.get("ticket_error"):
-            parts.append(f"Ticket : echec de creation ({state['ticket_error']})")
+            parts.append(t["ticket_error"].format(error=state["ticket_error"]))
         elif state.get("ticket_draft"):
-            parts.append("Ticket : non cree (refuse)")
+            parts.append(t["ticket_refused"])
         text = "\n".join(parts)
     return {"final_answer": text, "trace": ["final"]}
 
@@ -231,5 +288,6 @@ if __name__ == "__main__":
     graph = build_graph()
     try:
         run(graph, "demo", "Le capteur T1 est en panne, que faire ?", ["technicien"], ["oui"])
+        run(graph, "demo-en", "Sensor T1 failed, what should I do?", ["technicien"], ["yes"])
     finally:
         close_resources()
