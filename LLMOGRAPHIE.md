@@ -46,7 +46,7 @@ L'article ne publie pas de formule de calcul. Ces scores sont donc une **auto-é
 | Prompt Quality Score | 85/100 | Longueur adaptée à l'enjeu : prompts détaillés pour le cadrage et l'interface, courts pour les étapes déjà cadrées. Vraies sorties fournies comme contexte. Quelques échanges ont demandé une précision |
 | Human Direction Score | 85/100 | Méthode, périmètre, priorités et bonus fixés par Anass |
 | Human Initiative Score | 80/100 | Appel avec avatar, dictée, bots, refonte de l'interface |
-| Human Oversight Score | 75/100 | Chaque étape exécutée et testée, mais relecture ligne à ligne du code non tracée |
+| Human Oversight Score | 85/100 | Chaque étape exécutée et testée sur son PC. L'auteur déclare avoir lu environ 85 % du code, hors CSS et parties secondaires, et s'être fait expliquer les points difficiles dans un autre chat gratuit |
 | AI Dependency Level | Élevé | La plus grande partie du code a été écrite par Claude |
 | Auditability Score | 80/100 | Commits, sorties réelles, essais ratés conservés |
 | Final Output Traceability | 80/100 | Fichiers nommés et résultats enregistrés dans MLflow |
@@ -59,7 +59,7 @@ L'article ne publie pas de formule de calcul. Ces scores sont donc une **auto-é
 |---|---|---|
 | Objectif, périmètre, méthode | Décide | Propose un découpage |
 | Choix techniques | Applique le cahier des charges et arbitre | Compare et explique |
-| Code | Installe, exécute, signale les erreurs | Écrit la plus grande partie |
+| Code | Installe, exécute, signale les erreurs, lit environ 85 % du code (déclaré) | Écrit la plus grande partie |
 | Tests | Lance sur son PC et colle les résultats | Écrit les tests et analyse les sorties |
 | Notes d'exactitude | Relecture à faire | Propose les notes |
 | Interface et voix | Donne la direction, choisit le logo et les voix | Réalise |
@@ -88,7 +88,7 @@ L'article ne publie pas de formule de calcul. Ces scores sont donc une **auto-é
 
 ## 7. Risques
 
-- **Dépendance :** l'auteur doit pouvoir expliquer le code sans l'IA. C'est le but des fiches de révision.
+- **Dépendance :** la plus grande partie du code vient de l'IA. Pour garder la maîtrise, l'auteur a lu l'essentiel du code et demandé les explications dans un autre chat gratuit, sans consommer de crédits.
 - **Évaluation :** Claude a écrit une partie des questions de test et proposé les notes, ce qui peut favoriser le système.
 - **Confidentialité :** les jetons collés dans la conversation sont à régénérer avant tout usage réel.
 

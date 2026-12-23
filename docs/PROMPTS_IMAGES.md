@@ -24,18 +24,24 @@ Un prompt par image, à coller dans ChatGPT **un par un**. Chaque prompt est com
 Crée une image.
 TITRE : « MaintiDoc : architecture générale »
 
-Dessine un schéma de haut en bas, en 5 niveaux reliés par des flèches :
-1. « Utilisateurs » : deux personnages, « Technicien » et « Responsable ».
-2. « Interfaces » : trois cartes, « Web (Gradio) », « Telegram », « Discord ».
-3. « Sécurité » : deux cartes, « Connexion et rôle », puis « Détection d'injection ».
-4. « Orchestration LangGraph » : au centre, une grande carte « Superviseur ». Elle est reliée à quatre cartes : « Clarification », « Agent Documentation », « Agent Maintenance », « Validation humaine ».
-5. « Données et modèles » : quatre cartes.
-   - « Qdrant : texte et images », reliée à « Agent Documentation »
-   - « Qwen2.5 3B (Ollama) », reliée à « Agent Documentation »
-   - « Serveur MCP », reliée à « Agent Maintenance » et à « Validation humaine »
-   - « SQLite : historique et tickets », reliée seulement à « Serveur MCP »
+Dessine un schéma de haut en bas, en 5 rangées :
+1. Rangée « Utilisateurs » : « Technicien » et « Responsable ».
+2. Rangée « Interfaces » : « Web (Gradio) », « Telegram », « Discord ».
+3. Rangée « Sécurité » : « Connexion et rôle », puis « Détection d'injection ».
+4. Rangée « Orchestration LangGraph » : en haut, au centre, une grande carte « Superviseur ». Juste en dessous, quatre cartes alignées de gauche à droite : « Clarification », « Agent Documentation », « Agent Maintenance », « Validation humaine ».
+5. Rangée « Données et modèles », de gauche à droite : « Qdrant : texte et images », « Qwen2.5 3B (Ollama) », « Serveur MCP », « SQLite : historique et tickets ».
 
-À droite, une flèche sort du « Superviseur » vers une carte verte : « Réponse avec sources ».
+FLÈCHES, seulement celles-ci :
+- une flèche simple vers le bas entre les rangées 1 et 2, 2 et 3, puis de la rangée 3 au « Superviseur »
+- une flèche double entre le « Superviseur » et chacune des quatre cartes en dessous
+- « Agent Documentation » vers « Qdrant »
+- « Agent Documentation » vers « Qwen2.5 3B »
+- « Agent Maintenance » vers « Serveur MCP »
+- « Validation humaine » vers « Serveur MCP »
+- « Serveur MCP » vers « SQLite »
+- « Superviseur » vers une carte verte à droite : « Réponse avec sources »
+Aucune flèche entre « Qdrant » et « Qwen2.5 3B », ni entre « Qwen2.5 3B » et « Serveur MCP ». Aucune flèche entre « Qwen2.5 3B » et le « Superviseur ».
+
 En bas, un bandeau : « Docker Compose : application, Qdrant, MLflow. Ollama reste sur Windows. »
 
 STYLE : infographie pédagogique plate et propre, format paysage 16:9, haute résolution, fond blanc. Cartes aux coins arrondis avec bordure fine, icônes simples, flèches bleu marine. Couleurs : bleu marine #0A1524 pour les titres, vert #06BF7D pour ce qui marche, orange #E0A030 pour ce qui est partiel, rouge #A8231B pour ce qui n'a pas marché. Police sans empattement, texte grand et lisible.

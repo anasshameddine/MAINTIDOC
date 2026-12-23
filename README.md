@@ -21,6 +21,10 @@ Projet intégrateur d'IA générative (PFA), EMSI, 5e année IA et Data. Auteur 
 
 ## Architecture
 
+![Architecture générale : interfaces, sécurité, superviseur et agents, données et modèles](docs/images/00_architecture.png)
+
+Le même schéma, en détail :
+
 ```mermaid
 flowchart TD
     U["Technicien ou responsable"] --> I["Web Gradio, Telegram, Discord"]
@@ -40,6 +44,10 @@ flowchart TD
     P --> B[("SQLite : historique, tickets, audit")]
     S --> F["Réponse sourcée"]
 ```
+
+**Le parcours d'une question**
+
+![Les 8 étapes entre la question et la réponse avec sa source](docs/images/09_parcours_question.png)
 
 | Brique | Choix |
 |---|---|
@@ -169,6 +177,10 @@ uv run --no-project --with mlflow-skinny==3.19.0 python src/maintidoc_anass/depl
 | `training` | Exemples et entraînement du reranker |
 | `deployment` | Copie de l'index vers Qdrant, envoi vers MLflow |
 
+## Bilan
+
+![Ce qui a marché, ce qui marche en partie, ce qui n'a pas marché](docs/images/08_bilan.png)
+
 ## Limites et écarts avec le cahier des charges
 
 | Prévu | Réalisé | Pourquoi ou suite possible |
@@ -187,6 +199,17 @@ Autres limites connues :
 - Deux questions d'urgence du jeu étendu sont refusées à tort, dont une coupure de courant.
 - L'appel vocal avec avatar existe, mais il est en pause : trop lent et trop sensible au bruit.
 - Ollama tourne sur Windows, hors de Docker. La surveillance n'envoie pas d'alertes.
+
+## Fiches de révision
+
+- [Ticket 1 : du PDF à l'index](docs/images/01_ticket1_index.png)
+- [Ticket 2 : trouver le bon passage](docs/images/02_ticket2_recherche.png)
+- [Ticket 3 : un superviseur et deux agents](docs/images/03_ticket3_agents.png)
+- [Ticket 4 : des tickets validés par un humain](docs/images/04_ticket4_mcp.png)
+- [Ticket 5 : sécurité](docs/images/05_ticket5_securite.png)
+- [Ticket 6 : mesurer et améliorer](docs/images/06_ticket6_evaluation.png)
+- [Ticket 7 : déployer et surveiller](docs/images/07_ticket7_deploiement.png)
+- [Les mesures expliquées](docs/images/10_fiche_mesures.png)
 
 ## Usage de l'IA
 
