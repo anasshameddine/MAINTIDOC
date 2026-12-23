@@ -72,9 +72,9 @@ def wrap_passage(element_id: str, text: str) -> str:
 
 def _scan_index() -> None:
     """Verifie qu'aucun passage reel du corpus n'est signale (faux positifs)."""
-    from qdrant_client import QdrantClient
+    from maintidoc_anass.core.store import get_client
 
-    client = QdrantClient(path="qdrant_storage")
+    client = get_client()
     try:
         offset, total, flagged = None, 0, 0
         while True:
@@ -101,4 +101,4 @@ if __name__ == "__main__":
     if args.scan_index:
         _scan_index()
     else:
-        print(scan(args.text or "") or "rien de suspect")
+        print(scan(args.text or "") or "rien de suspect")

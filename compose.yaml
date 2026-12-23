@@ -1,0 +1,68 @@
+# MaintiDoc complet : application + base vectorielle + suivi des experiences.
+# Lancer : docker compose up --build    Arreter : Ctrl+C, puis docker compose down
+# Ollama reste sur Windows. Tous les ports sont reserves a ce PC (127.0.0.1).
+name: maintidoc
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports:
+      - "127.0.0.1:6333:6333"   # tableau de bord : http://localhost:6333/dashboard
+    volumes:
+      - qdrant:/qdrant/storage
+    mem_limit: 512m
+
+  index:   # copie l'index local vers Qdrant, puis s'arrete
+    build: .
+    image: maintidoc:latest
+    command: ["python", "-m", "maintidoc_anass.deployment.load_index"]
+    healthcheck:
+      disable: true
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ./qdrant_storage:/app/qdrant_storage
+    depends_on:
+      - qdrant
+
+  app:
+    build: .
+    image: maintidoc:latest
+    init: true
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      MAINTIDOC_UTC_OFFSET: "0"   # decalage de l'heure affichee dans la surveillance (Maroc : 0 ou 1)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:7860:7860"
+    volumes:
+      - ./data:/app/data
+      - ${USERPROFILE:-${HOME}}/.cache/huggingface:/models/huggingface
+    mem_limit: 4g
+    depends_on:
+      index:
+        condition: service_completed_successfully
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.19.0
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts localhost:5000,127.0.0.1:5000,mlflow:5000
+    environment:
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"   # sinon 7 processus inutiles (environ 2 Go)
+      MLFLOW_DISABLE_TELEMETRY: "true"
+    ports:
+      - "127.0.0.1:5000:5000"   # http://localhost:5000
+    volumes:
+      - mlflow:/mlflow
+    mem_limit: 1g
+
+volumes:
+  qdrant:
+  mlflow:

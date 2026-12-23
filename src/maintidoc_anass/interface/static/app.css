@@ -52,7 +52,7 @@ footer.gradio-footer, .gradio-container > .main > footer {display:none !importan
 .md-user {padding:16px 8px 0; border-top:1px solid var(--md-line); font-size:var(--md-t-sm); line-height:18px; display:grid; grid-template-columns:1fr auto; column-gap:8px;}
 .md-user b {font-weight:600;} .md-user span {color:var(--md-ink-2); text-align:right;}
 .md-user small {grid-column:1/-1; font-size:var(--md-t-xs); color:var(--md-ink-3);}
-#md-app .md-user a {justify-self:start; margin-top:8px; color:var(--md-ink) !important; font-weight:500; text-decoration:underline !important; text-decoration-color:var(--md-line-strong) !important; text-underline-offset:3px;}
+#md-app .md-user a {grid-column:1/-1; justify-self:start; margin-top:8px; color:var(--md-ink) !important; font-weight:500; text-decoration:underline !important; text-decoration-color:var(--md-line-strong) !important; text-underline-offset:3px;}
 #md-app .md-user a:hover {text-decoration-color:currentColor !important;}
 
 /* ---------- zone principale ---------- */

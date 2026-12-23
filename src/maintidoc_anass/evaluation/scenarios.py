@@ -19,7 +19,7 @@ TEST_DB = Path("data/test_scenarios.db")
 
 def prepare_test_db() -> None:
     """Copie de la vraie base (avec l'historique), videe de ses tickets et de son audit."""
-    shutil.copy("data/maintenance.db", TEST_DB)
+    shutil.copyfile("data/maintenance.db", TEST_DB)
     con = sqlite3.connect(TEST_DB)
     con.execute("DELETE FROM tickets")
     con.execute("DELETE FROM audit")

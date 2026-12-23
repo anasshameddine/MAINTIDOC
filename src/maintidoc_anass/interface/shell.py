@@ -12,13 +12,16 @@ from pathlib import Path
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware import Middleware
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
+
+from maintidoc_anass.security import users
 
 STATIC = Path(__file__).with_name("static")
 ASSETS = Path(__file__).resolve().parents[3] / "assets"
 FAVICON = str(ASSETS / "logo_icon.png")
 PREFIX = "/md-assets/"
 DICTATION = "/md-transcribe"
+MONITORING = "/md-monitoring"
 MAX_AUDIO_BYTES = 6 * 1024 * 1024
 log = logging.getLogger("maintidoc.web")
 _stt_lock = asyncio.Lock()
@@ -39,12 +42,30 @@ HEAD = (
 )
 
 
-def _signed_in(request: Request) -> bool:
+def _username(request: Request) -> str | None:
     """Meme lecture du cookie que Gradio (App.get_current_user)."""
     app = request.scope["app"]
     token = request.cookies.get(f"access-token-{app.cookie_id}") or request.cookies.get(
         f"access-token-unsecure-{app.cookie_id}")
-    return app.tokens.get(token) is not None
+    return app.tokens.get(token)
+
+
+def _signed_in(request: Request) -> bool:
+    return _username(request) is not None
+
+
+async def _monitoring(request: Request) -> Response:
+    """Page de surveillance : role responsable seulement, relu en base."""
+    name = _username(request)
+    user = users.get_user(name) if name else None
+    if user is None:
+        return RedirectResponse("/")
+    if user.role != "responsable":
+        return HTMLResponse("Accès réservé au responsable.", status_code=403)
+    from maintidoc_anass.interface import monitoring_page
+
+    page = await run_in_threadpool(monitoring_page.render)
+    return HTMLResponse(page, headers={"Cache-Control": "no-store"})
 
 
 async def _dictation(request: Request) -> JSONResponse:
@@ -87,6 +108,9 @@ class ShellMiddleware:
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http" and scope["method"] == "POST" and scope["path"] == DICTATION:
             response = await _dictation(Request(scope, receive))
+            return await response(scope, receive, send)
+        if scope["type"] == "http" and scope["method"] == "GET" and scope["path"] == MONITORING:
+            response = await _monitoring(Request(scope))
             return await response(scope, receive, send)
         if scope["type"] == "http" and scope["method"] in ("GET", "HEAD"):
             path = scope["path"]

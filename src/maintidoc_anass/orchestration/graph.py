@@ -8,6 +8,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
+from maintidoc_anass.core import metrics
 from maintidoc_anass.core.lang import detect_lang
 from maintidoc_anass.core.store import get_client
 from maintidoc_anass.mcp_server.approval import issue_token
@@ -108,6 +109,14 @@ def _lang_of(graph, payload, config) -> str:
 
 
 def safe_invoke(graph, payload, config) -> dict:
+    """Execute le graphe et mesure l'appel (duree, resultat) pour la surveillance."""
+    start = time.time()
+    result = _invoke(graph, payload, config)
+    metrics.record(result, time.time() - start, new_question=isinstance(payload, dict))
+    return result
+
+
+def _invoke(graph, payload, config) -> dict:
     """Execute le graphe ; une panne ne montre jamais de trace interne a l'utilisateur."""
     try:
         return graph.invoke(payload, config)
@@ -290,4 +299,4 @@ if __name__ == "__main__":
         run(graph, "demo", "Le capteur T1 est en panne, que faire ?", ["technicien"], ["oui"])
         run(graph, "demo-en", "Sensor T1 failed, what should I do?", ["technicien"], ["yes"])
     finally:
-        close_resources()
+        close_resources()

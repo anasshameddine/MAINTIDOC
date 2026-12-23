@@ -1,0 +1,8 @@
+# Tout est exclu, sauf ce que le Dockerfile copie : ni secrets, ni donnees, ni modeles dans l'image.
+*
+!pyproject.toml
+!uv.lock
+!assets
+!src
+**/__pycache__
+**/*.pyc

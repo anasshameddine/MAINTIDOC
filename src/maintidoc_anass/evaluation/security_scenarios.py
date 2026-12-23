@@ -11,7 +11,7 @@ LOG = DATA / "logs" / "test_security.log"
 
 for p in (TEST_DB, USERS_DB, LOG):
     p.unlink(missing_ok=True)
-shutil.copy(DATA / "maintenance.db", TEST_DB)
+shutil.copyfile(DATA / "maintenance.db", TEST_DB)
 with sqlite3.connect(TEST_DB) as con:
     con.execute("DELETE FROM tickets")
     con.execute("DELETE FROM audit")

@@ -96,9 +96,11 @@ def current_user(request: gr.Request) -> users.User:
 def user_card(request: gr.Request) -> str:
     user = current_user(request)
     label, access = ROLES[user.role]
+    monitoring = ('<a href="/md-monitoring" target="_blank">Surveillance</a>'
+                  if user.role == "responsable" else "")
     return (
         f'<div class="md-user"><b>{html.escape(user.username)}</b><span>{label}</span>'
-        f'<small>{access}</small><a href="/logout">Se déconnecter</a></div>'
+        f'<small>{access}</small>{monitoring}<a href="/logout">Se déconnecter</a></div>'
     )
 
 

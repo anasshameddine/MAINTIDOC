@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from qdrant_client import QdrantClient, models
@@ -8,7 +9,12 @@ TEXT_DIM = 1024  # taille des vecteurs de bge-m3
 IMAGE_COLLECTION = "maintidoc_image"
 IMAGE_DIM = 512  # taille des vecteurs de CLIP ViT-B/32
 
+
 def get_client() -> QdrantClient:
+    """Serveur Qdrant si QDRANT_URL est defini (Docker Compose), sinon base locale dans un dossier."""
+    url = os.environ.get("QDRANT_URL")
+    if url:
+        return QdrantClient(url=url, timeout=30)
     return QdrantClient(path=str(STORAGE))
 
 
@@ -53,4 +59,4 @@ if __name__ == "__main__":
         print(f"filtre {eq} -> {len(hits)} resultat(s)")
 
     client.delete(TEXT_COLLECTION, points_selector=models.PointIdsList(points=[1]))
-    client.close()
+    client.close()

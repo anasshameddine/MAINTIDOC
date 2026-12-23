@@ -49,7 +49,7 @@ log = logging.getLogger("maintidoc.call")
 HOST = "127.0.0.1"  # jamais expose directement : le tunnel (V.5) s'en chargera
 PORT = int(os.environ.get("MAINTIDOC_CALL_PORT", "8765"))
 DEV = os.environ.get("MAINTIDOC_CALL_DEV") == "1"
-OLLAMA_URL = "http://127.0.0.1:11434"
+OLLAMA_URL = os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434"
 INIT_DATA_MAX_AGE = 3600       # s : une initData plus vieille est refusee
 TOKEN_TTL = 120                # s : jeton de session a usage unique pour ouvrir l'appel
 MAX_UTTERANCE_BYTES = 2_000_000
