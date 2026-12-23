@@ -1,0 +1,75 @@
+{
+ "retenu": 3,
+ "validation": [
+  {
+   "actuel": {
+    "mrr": 0.775,
+    "recall@5": 0.933
+   },
+   "rerank": {
+    "mrr": 0.836,
+    "recall@5": 0.95
+   },
+   "fusion": {
+    "mrr": 0.852,
+    "recall@5": 0.95
+   }
+  },
+  {
+   "actuel": {
+    "mrr": 0.775,
+    "recall@5": 0.933
+   },
+   "rerank": {
+    "mrr": 0.886,
+    "recall@5": 0.967
+   },
+   "fusion": {
+    "mrr": 0.857,
+    "recall@5": 0.967
+   }
+  },
+  {
+   "actuel": {
+    "mrr": 0.775,
+    "recall@5": 0.933
+   },
+   "rerank": {
+    "mrr": 0.887,
+    "recall@5": 0.967
+   },
+   "fusion": {
+    "mrr": 0.865,
+    "recall@5": 0.967
+   }
+  },
+  {
+   "actuel": {
+    "mrr": 0.775,
+    "recall@5": 0.933
+   },
+   "rerank": {
+    "mrr": 0.904,
+    "recall@5": 0.967
+   },
+   "fusion": {
+    "mrr": 0.865,
+    "recall@5": 0.967
+   }
+  },
+  {
+   "actuel": {
+    "mrr": 0.775,
+    "recall@5": 0.933
+   },
+   "rerank": {
+    "mrr": 0.904,
+    "recall@5": 0.967
+   },
+   "fusion": {
+    "mrr": 0.864,
+    "recall@5": 0.95
+   }
+  }
+ ]
+}

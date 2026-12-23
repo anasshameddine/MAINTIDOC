@@ -22,13 +22,24 @@ KEYWORDS = {
           r"air.?conditioning", r"\bmains\b", r"runtime", r"battery"],
 }
 HISTORY_RE = re.compile(
-    r"antecedent|historique|deja eu|precedent"
+    r"antecedent|historique|deja eu|precedent|quels? incidents?|(?:which|what) incidents?"
     r"|history|previous|already had|happened before|past (?:failures?|incidents?|tickets?)"
 )
 INCIDENT_RE = re.compile(
-    r"panne|en defaut|est en alarme|incident|ticket|ne fonctionne plus|hors service"
+    r"panne|en defaut|est en alarme|incident|ne fonctionne plus|hors service"
     r"|\bfault|failed|failure|\bis down\b|in alarm|not working|out of service|broken"
 )
+
+# « ticket » seul ne suffit pas (« Qui approuve un ticket ? ») : il faut une demande de creation
+TICKET_RE = re.compile(
+    r"\b(?:cree|ouvre|prepare|genere|fais|creer|ouvrir|preparer|faire|create|open|raise|make|file)"
+    r"\b.{0,25}\btickets?\b"
+)
+TICKET_RULE_RE = re.compile(  # question sur les regles, pas une demande
+    r"\b(?:qui|who|avant|before|assistant|maintidoc)\b|\b(?:faut-il|peut-on|does|must)\b"
+)
+# equipement nomme en toutes lettres : il l'emporte sur les composants cites a cote
+NAMES = {SAN: r"\bsan\b|\bbaie\b|storage array", UPS: r"\bups\b|onduleur"}
 
 CLARIFY_QUESTIONS = {
     "fr": "Quel equipement est concerne : SAN-LAB-2000 (baie de stockage) "
@@ -49,6 +60,9 @@ def detect_equipment(text: str) -> str | None:
         return SAN
     if "ups-lab" in t:
         return UPS
+    named = [eq for eq, pattern in NAMES.items() if re.search(pattern, t)]
+    if len(named) == 1:
+        return named[0]
     found = [eq for eq, pats in KEYWORDS.items() if any(re.search(p, t) for p in pats)]
     return found[0] if len(found) == 1 else None  # aucun ou les deux : ambigu
 
@@ -57,7 +71,7 @@ def detect_intent(text: str) -> str:
     t = normalize(text)
     if HISTORY_RE.search(t):
         return "history"
-    if INCIDENT_RE.search(t):
+    if INCIDENT_RE.search(t) or (TICKET_RE.search(t) and not TICKET_RULE_RE.search(t)):
         return "incident"
     return "question"
 

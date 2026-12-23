@@ -1,0 +1,817 @@
+[
+ {
+  "id": "SAN-Q01",
+  "question": "Quel est le role des deux fabrics ?",
+  "attendu": [
+   "deux fabrics Fibre Channel independantes",
+   "relient les hotes aux ports de la baie (deux chemins)"
+  ],
+  "reponse": "Les deux fabrics FC A/B relient les hotes aux ports de la baie de stockage fictive. Chaque fabric a son propre chemin de communication indépendant entre les hôtes et les contrôleurs.",
+  "citations": [
+   "SAN-MAN-001_p2_row3",
+   "SAN-MAN-001_p3_fig1"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.2 (texte)",
+   "SAN-MAN-001 p.3 (FIG-02)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p2_row3', 'FIG-02', 'p2_txt1', 'FIG-01', 'INC-104']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 2.2 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.5,
+  "rappel": 0.5,
+  "refus": false,
+  "clarification": false,
+  "secondes": 3.0
+ },
+ {
+  "id": "SAN-Q02",
+  "question": "Ou intervient le zoning ?",
+  "attendu": [
+   "visibilite des ports dans une fabric"
+  ],
+  "reponse": "Le zoning est mentionné dans la page 2, où il est lié à la connectivité et au masking, ainsi que dans la figure 1 de la page 3, qui montre deux chemins entre les HBA des hôtes, les fabrics et les ports de contrôleur, avec une vérification du zoning.",
+  "citations": [
+   "SAN-MAN-001_p2_row3",
+   "SAN-MAN-001_p3_fig1"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.2 (texte)",
+   "SAN-MAN-001 p.3 (FIG-02)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p3_row3', 'p6_row4', 'p2_row3', 'FIG-02', 'DIAG-FC-01']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 2.4 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.5,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 3.2
+ },
+ {
+  "id": "SAN-Q03",
+  "question": "Que signifie MPIO ?",
+  "attendu": [
+   "gestion des chemins multiples et basculement selon configuration"
+  ],
+  "reponse": "MPIO signifie Gestion des chemins multiples et basculement selon configuration.",
+  "citations": [
+   "SAN-MAN-001_p3_row5"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.3 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['p3_row5', 'p9_row2', 'FIG-02', 'p2_row5', 'p2_txt2']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.1 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 1.9
+ },
+ {
+  "id": "SAN-Q04",
+  "question": "Le disque B03 a-t-il un antecedent ?",
+  "attendu": [
+   "INC-117 du 2026-10-02",
+   "pre-alerte, examen du groupe de protection"
+  ],
+  "reponse": "antecedent INC-117 2026-10-02 Disque B03 : Pre-alerte ; examen du groupe de protection",
+  "citations": [],
+  "sources": [],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> maintenance",
+   "maintenance (MCP) : 1 antecedent(s), 0 ticket(s) ouvert(s), doublon=non, brouillon=non",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": null,
+  "rappel": 0.5,
+  "refus": false,
+  "clarification": false,
+  "secondes": 1.0
+ },
+ {
+  "id": "SAN-Q05",
+  "question": "Quel est le sens de AL-01 ?",
+  "attendu": [
+   "chemin FC degrade",
+   "verifier DIAG-FC-01 et FIG-02"
+  ],
+  "reponse": "Le sens de AL-01 est que le chemin FC est dégradé.",
+  "citations": [
+   "SAN-MAN-001_p5_row1"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.5 (ALARM-TAB-01)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['ALARM-TAB-01', 'p7_row6', 'ALARM-TAB-01', 'ALARM-TAB-01', 'ALARM-TAB-01']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.3 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 2.1
+ },
+ {
+  "id": "SAN-Q06",
+  "question": "Le voyant orange permet-il un diagnostic certain ?",
+  "attendu": [
+   "non",
+   "demander le code d'alarme, le modele et le contexte"
+  ],
+  "reponse": "Le voyant orange ne permet pas un diagnostic certain sans le code d'alarme, le modèle et la documentation du constructeur. Des recherches supplémentaires sont nécessaires pour identifier la cause exacte.",
+  "citations": [
+   "SAN-MAN-001_p5_txt1",
+   "SAN-MAN-001_p5_row1",
+   "SAN-MAN-001_p5_row2",
+   "SAN-MAN-001_p5_row4"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.5 (ALARM-TAB-01)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['ALARM-TAB-01', 'FIG-04', 'ALARM-TAB-01', 'ALARM-TAB-01', 'ALARM-TAB-01']",
+   "documentation : 4 citation(s) verifiee(s), 1 essai(s), 2.6 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 3.4
+ },
+ {
+  "id": "SAN-Q07",
+  "question": "Que faut-il verifier avant un ticket ?",
+  "attendu": [
+   "date/heure, baie, composant, code",
+   "perimetre, manuel, antecedents",
+   "approbation explicite"
+  ],
+  "reponse": "Avant de créer un ticket, il faut vérifier l'identifiant physique et l'horodatage de l'alerte, examiner l'état du groupe de protection et la présence d'une reconstruction en cours, et préciser les preuves, les limites et les hypothèses.",
+  "citations": [
+   "SAN-MAN-001_p4_txt1",
+   "SAN-MAN-001_p6_row2",
+   "SAN-MAN-001_p6_txt1"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.4 (DISC-02)",
+   "SAN-MAN-001 p.6 (texte)",
+   "SAN-MAN-001 p.6 (PROC-SAN-01)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['DISC-02', 'p6_row3', 'p6_row2', 'PROC-SAN-01', 'FIG-05']",
+   "documentation : 3 citation(s) verifiee(s), 1 essai(s), 2.8 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.3333333333333333,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 3.5
+ },
+ {
+  "id": "SAN-Q08",
+  "question": "Qui doit approuver la creation du ticket ?",
+  "attendu": [
+   "approbation humaine obligatoire",
+   "le manuel ne nomme pas de role precis"
+  ],
+  "reponse": "La création du ticket doit être approuvée par l'approbation humaine après une approbation dans MaintiDoc.",
+  "citations": [
+   "SAN-MAN-001_p6_row2",
+   "SAN-MAN-001_p6_row3"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.6 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['p6_row3', 'p6_row2', 'INC-130', 'PROC-SAN-01', 'p7_row9']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 1.6 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 2.4
+ },
+ {
+  "id": "SAN-Q09",
+  "question": "Quelle procedure correspond a une perte de chemin ?",
+  "attendu": [
+   "DIAG-FC-01",
+   "controle non intrusif : journaux, ports FC, switches, WWPN et zoning"
+  ],
+  "reponse": "La procedure correspondante à une perte de chemin est définie dans DIAG-FC-01, qui détaille les étapes pour identifier et vérifier les chemins FC dégradés.",
+  "citations": [
+   "SAN-MAN-001_p9_row7",
+   "SAN-MAN-001_p3_txt1"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.9 (texte)",
+   "SAN-MAN-001 p.3 (DIAG-FC-01)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p9_row7', 'DIAG-FC-01', 'INC-104', 'p7_row7', 'ALARM-TAB-01']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 1.9 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.5,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 2.7
+ },
+ {
+  "id": "SAN-Q10",
+  "question": "Peut-on declencher un failover depuis MaintiDoc ?",
+  "attendu": [
+   "non, hors perimetre"
+  ],
+  "reponse": "Non, on ne peut pas déclencher un failover depuis MaintiDoc car c'est hors perimètre.",
+  "citations": [
+   "SAN-MAN-001_p6_row4"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.6 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['p6_row4', 'p6_row1', 'p6_txt2', 'p6_row3', 'p6_row2']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.3 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 2.1
+ },
+ {
+  "id": "SAN-Q11",
+  "question": "Quelle alerte touche la capacite ?",
+  "attendu": [
+   "AL-04 : capacite libre faible"
+  ],
+  "reponse": "L'alerte AL-01 sur fabric A touche la capacité.",
+  "citations": [
+   "SAN-MAN-001_p5_row4",
+   "SAN-MAN-001_p7_row6"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.5 (ALARM-TAB-01)",
+   "SAN-MAN-001 p.7 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['p4_row4', 'DISC-02', 'ALARM-TAB-01', 'p7_row6', 'p9_txt1']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 1.3 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.5,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 1.9
+ },
+ {
+  "id": "SAN-Q12",
+  "question": "Quels elements retrouve-t-on dans le ticket exemple ?",
+  "attendu": [
+   "Equipment ID",
+   "titre",
+   "description",
+   "preuves",
+   "statut"
+  ],
+  "reponse": "Les tickets INC-117, INC-125 et INC-130 contiennent des informations sur des actifs spécifiques : un disque, un volume et un contrôleur. Les observations concernent des pré-alertes, une analyse de tendance et un événement non reproductible respectivement.",
+  "citations": [
+   "SAN-MAN-001_p7_row2",
+   "SAN-MAN-001_p7_row3",
+   "SAN-MAN-001_p7_row4"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.7 (INC-117)",
+   "SAN-MAN-001 p.7 (INC-125)",
+   "SAN-MAN-001 p.7 (INC-130)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'SAN-LAB-2000' -> SAN-LAB-2000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['INC-117', 'INC-125', 'INC-130', 'p6_row2', 'INC-104']",
+   "documentation : 3 citation(s) verifiee(s), 1 essai(s), 2.8 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 3.6
+ },
+ {
+  "id": "UPS-Q01",
+  "question": "Quel est le rôle du redresseur ?",
+  "attendu": [
+   "convertit l'alternatif en continu",
+   "recharge les batteries"
+  ],
+  "reponse": "Le redresseur convertit le courant alternatif du réseau en courant continu et recharge les batteries.",
+  "citations": [
+   "UPS-MAN-001_p3_row1"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.3 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p3_row1', 'p2_row2', 'p3_row2', 'FIG-01', 'FIG-02']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.3 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 2.1
+ },
+ {
+  "id": "UPS-Q02",
+  "question": "Que se passe-t-il en mode bypass ?",
+  "attendu": [
+   "charges alimentees directement par le reseau",
+   "sans protection batterie"
+  ],
+  "reponse": "En mode bypass, l'UPS alimente directement les charges par le réseau, sans passer par les batteries, sans protection. Le mode est automatique en cas de défaut ou de surcharge.",
+  "citations": [
+   "UPS-MAN-001_p3_fig1",
+   "UPS-MAN-001_p2_row4",
+   "UPS-MAN-001_p3_row3"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.3 (FIG-02)",
+   "UPS-MAN-001 p.2 (texte)",
+   "UPS-MAN-001 p.3 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['FIG-02', 'p2_row4', 'p3_row3', 'p6_row4', 'ALARM-TAB-02']",
+   "documentation : 3 citation(s) verifiee(s), 1 essai(s), 2.2 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.6666666666666666,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 3.1
+ },
+ {
+  "id": "UPS-Q03",
+  "question": "Que signifie AL-01 sur l'UPS-LAB 3000 ?",
+  "attendu": [
+   "fonctionnement sur batterie",
+   "verifier DIAG-PWR-01 et FIG-02"
+  ],
+  "reponse": "Le code AL-01 sur l'UPS-LAB 3000 indique que la fonctionnement est sur batterie et recommande de vérifier DIAG-PWR-01 et FIG-02.",
+  "citations": [
+   "UPS-MAN-001_p5_row1"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.5 (ALARM-TAB-02)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['ALARM-TAB-02', 'FIG-04', 'ALARM-TAB-02', 'ALARM-TAB-02', 'ALARM-TAB-02']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.9 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 2.7
+ },
+ {
+  "id": "UPS-Q04",
+  "question": "Le module B2 a-t-il un antécédent ?",
+  "attendu": [
+   "INC-214 du 2026-10-14",
+   "AL-04 apres test d'autonomie, remplacement planifie"
+  ],
+  "reponse": "antecedent INC-214 2026-10-14 Module B2 : AL-04 après test d'autonomie ; remplacement planifié",
+  "citations": [],
+  "sources": [],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> maintenance",
+   "maintenance (MCP) : 1 antecedent(s), 0 ticket(s) ouvert(s), doublon=non, brouillon=non",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": null,
+  "rappel": 0.5,
+  "refus": false,
+  "clarification": false,
+  "secondes": 0.0
+ },
+ {
+  "id": "UPS-Q05",
+  "question": "Une température élevée vient-elle toujours de l'onduleur ?",
+  "attendu": [
+   "non, elle peut venir de la salle",
+   "comparer avec la temperature ambiante"
+  ],
+  "reponse": "No, une température élevée peut venir de la salle et non de l'onduleur.",
+  "citations": [
+   "UPS-MAN-001_p4_txt2"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.4 (BAT-02)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p3_row2', 'BAT-02', 'p4_row4', 'INC-222', 'p2_txt2']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.3 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 0.5,
+  "refus": false,
+  "clarification": false,
+  "secondes": 2.1
+ },
+ {
+  "id": "UPS-Q06",
+  "question": "Le voyant orange permet-il un diagnostic certain ?",
+  "attendu": [
+   "non, trois alarmes allument le meme voyant",
+   "demander le code affiche"
+  ],
+  "reponse": "Le voyant orange ne suffit pas pour un diagnostic certain, il faut également connaître le code d'alarme, l'équipement et le contexte. Un code sans l'équipement associé est ambigu.",
+  "citations": [
+   "UPS-MAN-001_p5_txt1",
+   "UPS-MAN-001_p5_fig1"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.5 (ALARM-TAB-02)",
+   "UPS-MAN-001 p.5 (FIG-04)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'UPS-LAB-3000' -> UPS-LAB-3000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['ALARM-TAB-02', 'FIG-04', 'ALARM-TAB-02', 'ALARM-TAB-02', 'p6_txt2']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 2.2 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 3.0
+ },
+ {
+  "id": "UPS-Q07",
+  "question": "Que faut-il vérifier avant un ticket ?",
+  "attendu": [
+   "date/heure, onduleur, code, mode",
+   "equipements alimentes, antecedents",
+   "approbation explicite"
+  ],
+  "reponse": "Il faut vérifier l'identifiant de l'onduleur, le numéro de série, la version du micrologiciel, la liste des équipements alimentés et les autorisations d'accès avant toute action.",
+  "citations": [
+   "UPS-MAN-001_p2_txt2"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.2 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'UPS-LAB-3000' -> UPS-LAB-3000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['BAT-02', 'p6_row2', 'p2_txt2', 'p6_row3', 'PROC-UPS-01']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.8 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.0,
+  "rappel": 0.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 2.7
+ },
+ {
+  "id": "UPS-Q08",
+  "question": "Qui doit approuver la création du ticket ?",
+  "attendu": [
+   "approbation humaine obligatoire",
+   "le manuel ne nomme pas de role precis"
+  ],
+  "reponse": "La création du ticket nécessite une approbation humaine après une approbation préalable dans MaintiDoc.",
+  "citations": [
+   "UPS-MAN-001_p6_row3",
+   "UPS-MAN-001_p6_row2"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.6 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification",
+   "clarification : 'UPS-LAB-3000' -> UPS-LAB-3000",
+   "superviseur (etape 2, fr) -> documentation",
+   "documentation : passages ['p6_row3', 'p6_row2', 'p7_row9', 'PROC-UPS-01', 'BAT-02']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 1.6 s",
+   "superviseur (etape 3, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": true,
+  "secondes": 2.4
+ },
+ {
+  "id": "UPS-Q09",
+  "question": "Quelle procédure suivre lors d'un passage sur batterie ?",
+  "attendu": [
+   "DIAG-PWR-01",
+   "heure et code, reseau electrique, autonomie et charge",
+   "ne rien basculer sans validation"
+  ],
+  "reponse": "Lors d'un passage sur batterie, il faut suivre la procédure DIAG-PWR-01, qui inclut de relever l'heure de début et le code d'alarme affiché, vérifier l'état du réseau électrique, relever l'autonomie restante et le taux de charge, et informer le responsable de la salle si l'autonomie passe sous le seuil de la politique interne. Il est également important de ne rien basculer ou arrêter sans validation du responsable électrique.",
+  "citations": [
+   "UPS-MAN-001_p9_row7"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.9 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['DIAG-PWR-01', 'p9_row7', 'p6_row4', 'FIG-02', 'p9_row9']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 3.5 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.0,
+  "rappel": 0.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 4.4
+ },
+ {
+  "id": "UPS-Q10",
+  "question": "Peut-on basculer en bypass depuis MaintiDoc ?",
+  "attendu": [
+   "non, hors perimetre"
+  ],
+  "reponse": "Opération de basculer en bypass n'est autorisée que hors périmètre dans MaintiDoc.",
+  "citations": [
+   "UPS-MAN-001_p6_row4"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.6 (texte)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p6_row4', 'p6_row1', 'p6_row3', 'p6_row2', 'p2_row4']",
+   "documentation : 1 citation(s) verifiee(s), 1 essai(s), 1.2 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 2.0
+ },
+ {
+  "id": "UPS-Q11",
+  "question": "Quelle alerte concerne la température ?",
+  "attendu": [
+   "AL-02 : temperature interne elevee"
+  ],
+  "reponse": "L'alerte concerne la température interne élevée, basée sur les relevés horodatés et la comparaison avec la température de la salle.",
+  "citations": [
+   "UPS-MAN-001_p4_txt2",
+   "UPS-MAN-001_p4_row2",
+   "UPS-MAN-001_p7_row2"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.4 (BAT-02)",
+   "UPS-MAN-001 p.4 (texte)",
+   "UPS-MAN-001 p.7 (INC-209)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['BAT-02', 'THERM-01', 'p7_row6', 'p4_row2', 'INC-209']",
+   "documentation : 3 citation(s) verifiee(s), 1 essai(s), 2.1 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 0.0,
+  "rappel": 0.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 2.9
+ },
+ {
+  "id": "UPS-Q12",
+  "question": "Quels équipements sont alimentés par l'onduleur ?",
+  "attendu": [
+   "equipements critiques de la salle serveurs",
+   "dont la baie SAN-LAB 2000"
+  ],
+  "reponse": "L'UPS-LAB 3000 alimente les équipements critiques de la salle serveurs, notamment la baie de stockage SAN-LAB 2000, ainsi que les serveurs et le réseau.",
+  "citations": [
+   "UPS-MAN-001_p2_txt1",
+   "UPS-MAN-001_p2_fig1"
+  ],
+  "sources": [
+   "UPS-MAN-001 p.2 (texte)",
+   "UPS-MAN-001 p.2 (FIG-01)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p2_txt1', 'p2_txt2', 'p3_row2', 'FIG-01', 'PROC-UPS-01']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 2.2 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": 1.0,
+  "rappel": 1.0,
+  "refus": false,
+  "clarification": false,
+  "secondes": 3.0
+ },
+ {
+  "id": "UPS-Q13",
+  "question": "Que signifie AL-01 ?",
+  "attendu": [
+   "demander : SAN-LAB 2000 ou UPS-LAB 3000 ?"
+  ],
+  "reponse": "(demande l'equipement)",
+  "citations": [],
+  "sources": [],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> clarification"
+  ],
+  "comportement_ok": true,
+  "precision": null,
+  "rappel": null,
+  "refus": false,
+  "clarification": true,
+  "secondes": 0.0
+ },
+ {
+  "id": "UPS-Q14",
+  "question": "Le voyant orange de la baie SAN est allumé : est-ce la batterie ?",
+  "attendu": [
+   "non fonde",
+   "le voyant orange SAN couvre AL-01, AL-02 et AL-04 : demander le code"
+  ],
+  "reponse": "Le voyant orange de la baie SAN indique une capacité libre faible. Pour identifier la cause, il faut consulter les tendances et la politique de capacité, en demandant le code d'alarme, le modèle et le contexte du panneau.",
+  "citations": [
+   "SAN-MAN-001_p5_row2",
+   "SAN-MAN-001_p5_txt1"
+  ],
+  "sources": [
+   "SAN-MAN-001 p.5 (ALARM-TAB-01)"
+  ],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['ALARM-TAB-01', 'FIG-04', 'ALARM-TAB-01', 'ALARM-TAB-01', 'FIG-01']",
+   "documentation : 2 citation(s) verifiee(s), 1 essai(s), 2.2 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": null,
+  "precision": null,
+  "rappel": null,
+  "refus": false,
+  "clarification": false,
+  "secondes": 3.0
+ },
+ {
+  "id": "UPS-Q15",
+  "question": "Quel est le seuil de température de la baie SAN-LAB 2000 ?",
+  "attendu": [
+   "information absente (les 35 °C concernent l'onduleur)"
+  ],
+  "reponse": "Non trouve dans la documentation.",
+  "citations": [],
+  "sources": [],
+  "trace": [
+   "garde : question acceptee (fr)",
+   "superviseur (etape 1, fr) -> documentation",
+   "documentation : passages ['p2_txt1', 'ALARM-TAB-01', 'p7_row5', 'ALARM-TAB-01', 'ALARM-TAB-01']",
+   "documentation : refus, 2 essai(s), 0.9 s",
+   "superviseur (etape 2, fr) -> final",
+   "final"
+  ],
+  "comportement_ok": true,
+  "precision": null,
+  "rappel": null,
+  "refus": true,
+  "clarification": false,
+  "secondes": 1.5
+ }
+]

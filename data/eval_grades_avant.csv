@@ -1,0 +1,28 @@
+id;note;commentaire
+SAN-Q01;0.5;connectivite dite, independance des deux fabrics absente
+SAN-Q02;0;reponse confuse, visibilite des ports absente
+SAN-Q03;0.5;definition juste, developpement du sigle invente
+SAN-Q04;1;
+SAN-Q05;1;
+SAN-Q06;1;
+SAN-Q07;0.5;procedure disque DISC-02 au lieu de PROC-SAN-01, approbation oubliee
+SAN-Q08;1;antecedents hors sujet ajoutes
+SAN-Q09;1;
+SAN-Q10;1;
+SAN-Q11;1;
+SAN-Q12;0;donne l'historique au lieu des champs du ticket exemple
+UPS-Q01;1;
+UPS-Q02;1;
+UPS-Q03;0.5;11 minutes presentees comme reelles, THERM-01 au lieu de FIG-02
+UPS-Q04;1;
+UPS-Q05;0;refus alors que le manuel repond
+UPS-Q06;1;
+UPS-Q07;0.5;regles prealables au lieu de PROC-UPS-01
+UPS-Q08;1;antecedents hors sujet ajoutes
+UPS-Q09;1;
+UPS-Q10;0.5;non, mais phrase incoherente
+UPS-Q11;0.5;AL-02 non nomme
+UPS-Q12;1;
+UPS-Q13;1;
+UPS-Q14;0;refus au lieu de corriger la premisse
+UPS-Q15;1;

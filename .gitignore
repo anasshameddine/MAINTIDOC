@@ -29,3 +29,5 @@ data/voices/
 data/tmp/
 data/voix_*
 data/test_voix*
+
+data/models/

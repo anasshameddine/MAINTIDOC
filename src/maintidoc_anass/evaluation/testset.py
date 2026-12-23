@@ -3,6 +3,7 @@
 Criteres de source (`sources`) :
   "FIG-02"               element portant ce label
   "ALARM-TAB-01:AL-04"   element portant ce label et contenant ce texte (ligne de tableau)
+  "A|B"                  l'un ou l'autre
   "page:3"               n'importe quel element de cette page (= « Section 2 » du manuel)
 
 `attendu` : faits que la reponse doit contenir (rediges d'apres le manuel, a relire).
@@ -13,6 +14,8 @@ Verification : uv run python -m maintidoc_anass.evaluation.testset
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
+
+from maintidoc_anass.evaluation.testset_extra import SAN_EXTRA, UPS_EXTRA
 
 SAN, UPS = "SAN-LAB-2000", "UPS-LAB-3000"
 
@@ -97,8 +100,18 @@ CASES = [
 ]
 
 
+# recherche seulement (voir testset_extra.py) : pas de reponse de reference
+EXTRA = [
+    Case(f"{equipment[:3]}-E{n:02}", equipment, question, (source,), ())
+    for equipment, rows in ((SAN, SAN_EXTRA), (UPS, UPS_EXTRA))
+    for n, (question, source) in enumerate(rows, start=1)
+]
+
+
 def matches(item, criterion: str) -> bool:
-    """`item` : un Element indexe ou un Hit de recherche."""
+    """`item` : un Element indexe ou un Hit de recherche. « A|B » : l'un ou l'autre."""
+    if "|" in criterion:
+        return any(matches(item, part) for part in criterion.split("|"))
     if criterion.startswith("page:"):
         return item.page == int(criterion[5:])
     label, _, text = criterion.partition(":")
@@ -127,8 +140,8 @@ def verify() -> bool:
 
     problems = []
     corpus = [_plain(e.content) for e in elements]
-    for case in CASES:
-        for criterion in case.sources:
+    for case in CASES + EXTRA:
+        for criterion in (part for source in case.sources for part in source.split("|")):
             if not any(e.equipment_id == case.equipment and matches(e, criterion) for e in elements):
                 problems.append(f"{case.id} : source introuvable {criterion}")
         # « Que signifie AL-01 ? » est trop courte pour distinguer une fuite d'un vrai contenu
@@ -138,7 +151,7 @@ def verify() -> bool:
     for problem in problems:
         print(problem)
     counts = {b: sum(c.comportement == b for c in CASES) for b in dict.fromkeys(c.comportement for c in CASES)}
-    print(f"{len(CASES)} questions {counts} | {len(elements)} elements verifies | {len(problems)} probleme(s)")
+    print(f"{len(CASES)} questions {counts} + {len(EXTRA)} de recherche | {len(elements)} elements verifies | {len(problems)} probleme(s)")
     return not problems
 
 

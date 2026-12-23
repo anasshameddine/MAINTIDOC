@@ -16,7 +16,7 @@ from maintidoc_anass.orchestration import maintenance_agent
 from maintidoc_anass.orchestration.doc_agent import generate_answer
 from maintidoc_anass.orchestration.state import MaintiState
 from maintidoc_anass.orchestration.supervisor import detect_equipment, supervisor
-from maintidoc_anass.retrieval.hybrid import hybrid_search
+from maintidoc_anass.retrieval.search import search_passages
 from maintidoc_anass.security import injection
 from maintidoc_anass.security import audit_log
 
@@ -144,7 +144,7 @@ def clarification_node(state: MaintiState) -> dict:
 
 
 def documentation_node(state: MaintiState) -> dict:
-    hits = hybrid_search(
+    hits = search_passages(
         _get_client(), state["question"],
         groups=state["groups"], image_path=state.get("image_path"),
         equipment=state["equipment"], k=5,

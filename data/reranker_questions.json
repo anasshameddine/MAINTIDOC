@@ -1,0 +1,660 @@
+{
+ "SAN-MAN-001_p2_fig1": [
+  "Ce schéma montre quoi exactement ?",
+  "Pourquoi il y a des lignes et non du câblage réel ?",
+  "Qu'est-ce qu'un chemin de communication ?",
+  "Qu'est-ce qu'un supervisior dans ce contexte ?",
+  "What does this schematic show exactly ?"
+ ],
+ "SAN-MAN-001_p2_row1": [
+  "Quelle est la valeur pédagogique de cet équipement ?",
+  "Quelle conduite devriez-vous suivre pour le nettoyage ?",
+  "Quels outils utiliser pour la maintenance ?",
+  "Comment utiliser l'équipement selon les règles ?",
+  "What is the educational value of the equipment ?"
+ ],
+ "SAN-MAN-001_p2_row2": [
+  "Que signifie la disponibilité haute en A et B ?",
+  "Quelle conduite devient-on en cas de panne d'un des contrôleurs A ou B ?",
+  "Pourquoi les contrôleurs A et B assurent-ils une haute disponibilité ?",
+  "Comment les contrôleurs A et B fonctionnent-ils ensemble pour augmenter la fiabilité du système ?",
+  "How do controllers A and B ensure high availability ?"
+ ],
+ "SAN-MAN-001_p2_row3": [
+  "Qu'est-ce que les deux fabrics FC A/B ?",
+  "Pourquoi utiliser le zoning et le LUN masking ?",
+  "Comment gérer les zones et les lun ?",
+  "Qu'est-ce que la connexion en double ?",
+  "What are the two fabrics FC A/B?"
+ ],
+ "SAN-MAN-001_p2_row4": [
+  "Qu'est-ce qu'un groupe de disques protégé ?",
+  "Quelles mesures prendre pour protéger des données ?",
+  "Qu'est-ce que RAID, lorsqu'il n'est pas spécifié ?",
+  "Quel est le rôle d'un Groupe de disques protégé ?",
+  "What is a protected disk group ?"
+ ],
+ "SAN-MAN-001_p2_row5": [
+  "Qu'est-ce que ce champ de supervision concerne ?",
+  "Quelles sont les précautions à prendre avec ce monitoring ?",
+  "Pourquoi surveiller l'état des contrôleurs et des disques est important ?",
+  "Quelle est l'utilité de surveiller les ports et les chemins ?",
+  "What does this monitoring field concern ?"
+ ],
+ "SAN-MAN-001_p2_row6": [
+  "Qu'est-ce que cette instruction dit ?",
+  "Quel type de changement ne peut-on pas faire en production ?",
+  "Qu'est-ce qu'on ne fait pas en production ?",
+  "Quel sujet concerne cette information ?",
+  "What does this instruction mean ?"
+ ],
+ "SAN-MAN-001_p2_txt1": [
+  "Quel est le rôle principal du fabric A et B dans la baie de stockage ?",
+  "Quels sont les principes de base pour gérer les volumes logiques (LUN) ?",
+  "Quelle conduite devriez-vous suivre pour connecter un hôte à la baie ?",
+  "Pourquoi les LUN sont-ils importants pour les serveurs ?",
+  "What is the primary role of Fabric A and B in the SAN-LAB 2000 ?"
+ ],
+ "SAN-MAN-001_p2_txt2": [
+  "Qu'est-ce que cette règle préalable dit ?",
+  "Quelle conduite devrait-on prendre pour exécuter une action modifiant l'environnement ?",
+  "Quelles vérifications devons-nous faire avant de changer quoi que ce soit dans le système ?",
+  "Pourquoi devons-nous sauvegarder avant toute action ?",
+  "What does this preliminary rule say ?"
+ ],
+ "SAN-MAN-001_p3_fig1": [
+  "Quel type de réseau utilise ce système ?",
+  "Quelle vérification doit-on faire entre les zones et les cibles ?",
+  "Quand doit-on vérifier la configuration des chemins ?",
+  "Quels sont les composants essentiels du système ?",
+  "What type of network is used in this system?"
+ ],
+ "SAN-MAN-001_p3_row1": [
+  "Qu'est-ce qu'une HBA dans un SAN-LAB 2000 ?",
+  "Comment vérifier l'état d'un port HBA ?",
+  "Quelles sont les principales informations fournies par un WWPN ?",
+  "Quand vérifie-t-on l'état d'un port HBA ?",
+  "What is an HBA in a SAN-LAB 2000 ?"
+ ],
+ "SAN-MAN-001_p3_row2": [
+  "Qu'est-ce qu'un WWPN ?",
+  "Combien de WWPN peuvent-il y avoir sur une seule boîte ?",
+  "Combien de temps devrais-je attendre pour vérifier un WWPN ?",
+  "Quelles sont les conséquences si deux WWPN sont identiques ?",
+  "What does WWPN stand for ?"
+ ],
+ "SAN-MAN-001_p3_row3": [
+  "Qu'est-ce que Zoning dans un système SAN-LAB 2000 ?",
+  "Quelles sont les règles pour viser correctement les ports ?",
+  "Comment gérer les visibilités des ports dans une fabric ?",
+  "Quelle action prenez-vous si un port est mal visé ?",
+  "What is Zoning in a SAN-LAB 2000 system ?"
+ ],
+ "SAN-MAN-001_p3_row4": [
+  "Que signifie 'LUN masking'?",
+  "Qu'est-ce qu'on doit vérifier sur les LUNs?",
+  "Comment protéger des volumes de stockage?",
+  "Quand utiliser la masking des LUNs?",
+  "What does 'LUN masking' mean?"
+ ],
+ "SAN-MAN-001_p3_row5": [
+  "Qu'est-ce que MPIO?",
+  "Qu'est-ce que la gestion des chemins multiples et basculement selon configuration?",
+  "Qu'est-ce que MPIO dans votre propre mot de passe?",
+  "Qu'est-ce que basculement dans le contexte de MPIO?",
+  "What does MPIO stand for?"
+ ],
+ "SAN-MAN-001_p3_txt1": [
+  "Quel état vérifier pour déterminer la perte de chemin ?",
+  "Quel document utilise-t-on pour le diagnostic ?",
+  "Pourquoi ne pas modifier avant validation ?",
+  "Quel mot du quotidien utilisez-vous pour évoquer une perte de chemin ?",
+  "What state to verify for a path loss ?"
+ ],
+ "SAN-MAN-001_p4_fig1": [
+  "Qu'est-ce qu'un RAID 5 dans cette configuration ?",
+  "Quels types de disques sont-ils censés utiliser ?",
+  "Pourquoi ne pas avoir de RAID spécifié ?",
+  "Quels sont les contrôleurs de disque ?",
+  "What is RAID 5 in this configuration ?"
+ ],
+ "SAN-MAN-001_p4_row1": [
+  "Qu'est-ce qu'un Controleur A/B ?",
+  "Quelle vérification devez-vous faire pour un Controleur A/B indisponible ?",
+  "Comment déterminer si un Controleur A/B est en panne ?",
+  "Que faut-il faire lorsque vous avez un Controleur A/B indisponible ?",
+  "What is a Controleur A/B ?"
+ ],
+ "SAN-MAN-001_p4_row2": [
+  "Qu'est-ce qu'une perte de liaison ?",
+  "Qu'est-ce que c'est une enceinte dans ce contexte ?",
+  "Qu'est-ce que signifie vérifier l'inventaire et les alertes de connexion ?",
+  "Qu'est-ce qu'une perte de liaison ?",
+  "What is a loss of connection ?"
+ ],
+ "SAN-MAN-001_p4_row3": [
+  "Qu'est-ce qu'un défaut de disque Bxx ?",
+  "Quels documents dois-je vérifier pour un disque Bxx ?",
+  "Quels sont les étapes pour vérifier un disque Bxx ?",
+  "Qu'est-ce qu'une pré-alerte sur un disque Bxx ?",
+  "What does a Bxx disk defect mean ?"
+ ],
+ "SAN-MAN-001_p4_row4": [
+  "Qu'est-ce qu'un volume LUN dans une baie de stockage ?",
+  "Quelles sont les actions à prendre si vous constatez une saturation ?",
+  "Quels sont les paramètres à vérifier pour détecter une latence élevée ?",
+  "Pourquoi vérifier la capacité du système est essentiel ?",
+  "What is a LUN in a storage array ?"
+ ],
+ "SAN-MAN-001_p4_txt1": [
+  "Qu'est-ce que ça signifie l'alerte sur le DISC-02 ?",
+  "Quelles actions devrais-je prendre avec DISC-02 ?",
+  "Qu'est-ce qu'une reconstruction en cours sur ce disque ?",
+  "Qu'est-ce qu'un identifiant physique et son horodatage ?",
+  "What does the alert on DISC-02 mean?"
+ ],
+ "SAN-MAN-001_p4_txt2": [
+  "Quelle LED indique-t-elle ?",
+  "Combien de LED doit-on vérifier ?",
+  "Comment change-t-on les firmware ?",
+  "Pourquoi les significations dépendent-elles ?",
+  "What does one LED indicate ?"
+ ],
+ "SAN-MAN-001_p5_fig1": [
+  "Que signifient les couleurs vert, orange et rouge ?",
+  "Quel est le code d'alerte vert, selon ce simulateur ?",
+  "Quelle action prendre si on voit un avertissement rouge ?",
+  "Quand vérifier le code d'alarme et la documentation ?",
+  "What do the green, orange, and red colors mean ?"
+ ],
+ "SAN-MAN-001_p5_row1": [
+  "Pourquoi est-ce que je vois 'Chemin FC degrade' sur l'écran ?",
+  "Quand dois-je vérifier DIAG-FC-01 et FIG-02 ?",
+  "Qu'est-ce que cela signifie pour la communication entre mon appareil et le stockage ?",
+  "Quel type de vérification devrais-je faire pour résoudre ce problème ?",
+  "Why do I see 'Chemin FC degrade' on the screen ?"
+ ],
+ "SAN-MAN-001_p5_row2": [
+  "Qu'est-ce que cela signifie ?",
+  "Quels conseils peut-on suivre ?",
+  "Quelles actions devons-nous prendre ?",
+  "Quel document consulter pour plus de détails ?",
+  "What does this mean ?"
+ ],
+ "SAN-MAN-001_p5_row3": [
+  "Qu'est-ce que cela signifie ?",
+  "Quelle action devez-vous prendre immédiatement ?",
+  "Pourquoi est-ce que le volume est indisponible ?",
+  "Qui doit être signalé pour l'escalade ?",
+  "What does this mean?"
+ ],
+ "SAN-MAN-001_p5_row4": [
+  "Que signifie 'Capacité libre faible' ?",
+  "Qu'est-ce que je dois faire si la capacité est faible ?",
+  "Quelle politique de capacité consulter pour résoudre l'alerte ?",
+  "Pourquoi consulter les tendances pour résoudre un problème ?",
+  "What does 'Capacity free low' mean ?"
+ ],
+ "SAN-MAN-001_p5_row5": [
+  "Qu'est-ce que ça signifie pour un état vert ?",
+  "Quelle action prend-on si le simulateur est en état vert ?",
+  "Quelle action préventive est-elle demandée pour cet état ?",
+  "Combien de temps attend-on avant la prochaine action préventive ?",
+  "How is an 'A' status interpreted ?"
+ ],
+ "SAN-MAN-001_p5_txt1": [
+  "Quelle est la cause lorsque le voyant orange est allumé ?",
+  "Que fait-on si le voyant orange est allumé ?",
+  "Quels documents faut-il consulter pour déterminer la cause ?",
+  "Quel est le code d'alarme si le voyant orange est allumé ?",
+  "Qui est responsable si le voyant orange est allumé ?"
+ ],
+ "SAN-MAN-001_p6_fig1": [
+  "Qu'est-ce qu'une alerte selon ce manuel ?",
+  "Quel est le rôle de la validation humaine ?",
+  "Quelles sont les actions interdites ?",
+  "Quelle est la consigne à suivre pour un remplacement ?",
+  "What is an alert in this manual?"
+ ],
+ "SAN-MAN-001_p6_row1": [
+  "Qu'est-ce que ça signifie de lire les docs autorisés ?",
+  "Comment utiliser la documentation pour comprendre l'accessibilité ?",
+  "Quelle action prendre si le contrôle d'accès ne fonctionne pas ?",
+  "Pourquoi est-ce important de vérifier les journaux ?",
+  "Why read authorized docs ?"
+ ],
+ "SAN-MAN-001_p6_row2": [
+  "Qu'est-ce que l'autorisation sous forme de brouillon dans MaintiDoc ?",
+  "Quelle action prend-on pour préparer un ticket ?",
+  "Quel document utilise-t-on pour gérer les autorisations ?",
+  "Qu'est-ce que MaintiDoc dans ce contexte ?",
+  "What is a draft authorization in MaintiDoc ?"
+ ],
+ "SAN-MAN-001_p6_row3": [
+  "Qu'est-ce que cela signifie d'avoir besoin d'approbation humaine ?",
+  "Quels sont les étapes pour créer un ticket ?",
+  "Pourquoi faut-il avoir l'autorisation dans MaintiDoc ?",
+  "Comment gérer la conduite des tickets en production ?",
+  "Why do we need human approval for tickets ?"
+ ],
+ "SAN-MAN-001_p6_row4": [
+  "Qu'est-ce que l'autorisation 'Non : hors perimetre' dans ce contexte ?",
+  "Quelles actions peuvent être effectuées sans cette autorisation ?",
+  "Quelle action se fait-elle sur les lun et comment procédez-vous ?",
+  "Quelle est la différence entre 'Modifier zoning' et 'Supprimer LUN' ?",
+  "What does the 'Non: out of perimeter' authorization mean here ?"
+ ],
+ "SAN-MAN-001_p6_txt1": [
+  "Comment enregistrer la date et l'heure ?",
+  "Quels composants vérifier lors du perimetre affecté ?",
+  "Où trouver les informations pertinentes dans le manuel ?",
+  "Quels événements vérifier pour les interventions antérieures ?",
+  "When to record date and time?"
+ ],
+ "SAN-MAN-001_p6_txt2": [
+  "Qu'est-ce qu'un diagnostic automatique ?",
+  "Qu'est-ce qu'une escalade vers un technicien ?",
+  "Quelles sont les commandes non autorisées lors d'une panne ?",
+  "Qu'est-ce qu'une failover ?",
+  "What is an automated diagnostic?"
+ ],
+ "SAN-MAN-001_p7_row1": [
+  "Que fait le passage pour résoudre la perte de chemin ?",
+  "Quel type de surveillance doit-on effectuer sur Fabric A ?",
+  "Pourquoi surveiller Fabric A ?",
+  "Qu'est-ce que la perte de chemin HBA1 ?",
+  "What does the passage do to solve the lost path ?"
+ ],
+ "SAN-MAN-001_p7_row2": [
+  "Que fait-on si le disque B03 donne une pré-alerte ?",
+  "Pourquoi faut-il examiner le groupe de protection ?",
+  "Qu'est-ce que c'est une pré-alerte dans le contexte de la gestion de données ?",
+  "Quels sont les principes généraux à suivre lorsqu'on a un pré-alerte ?",
+  "What do we do if the disk B03 shows a pre-alert ?"
+ ],
+ "SAN-MAN-001_p7_row3": [
+  "Qu'est-ce qui indique de surveiller le volume VOL-DB ?",
+  "Quelle action devrait être prise pour le volume VOL-DB ?",
+  "Pourquoi le volume VOL-DB est-il à 88 % ?",
+  "Quel est le prochain pas après avoir constaté ce problème ?",
+  "What does it mean to monitor the Volume VOL-DB ?"
+ ],
+ "SAN-MAN-001_p7_row4": [
+  "Qu'est-ce que cet événement non reproductible ?",
+  "Quels sont les étapes suivant pour résoudre ce problème ?",
+  "Quel contrôleur devrais-je vérifier en premier ?",
+  "Quels sont les temps d'arrêt potentiellement liés à ce problème ?",
+  "What is an unreproducible event?"
+ ],
+ "SAN-MAN-001_p7_row5": [
+  "Qu'est-ce que l'ID d'équipement ?",
+  "Quelle est la fonction d'un ID d'équipement ?",
+  "Comment utiliser cet ID d'équipement ?",
+  "Quel est l'exemple d'un ID d'équipement ?",
+  "What is the Equipment ID used for ?"
+ ],
+ "SAN-MAN-001_p7_row6": [
+  "Que signifie une alerte AL-01 sur un fabric ?",
+  "Qu'est-ce qu'il faut faire si AL-01 s'active ?",
+  "Comment localiser une alerte AL-01 sur un fabric ?",
+  "Combien de temps faut-il pour résoudre une alerte AL-01 ?",
+  "What does an AL-01 alert on a fabric mean?"
+ ],
+ "SAN-MAN-001_p7_row7": [
+  "Quelle est la conséquence d'un chemin FC dégradé ?",
+  "Qu'est-ce que l'HBA1 dans ce contexte ?",
+  "Pourquoi vérifier le chemin FC dégradé ?",
+  "Quel est le problème avec ce chemin FC ?",
+  "What is the consequence of a degraded FC path ?"
+ ],
+ "SAN-MAN-001_p7_row8": [
+  "Qu'est-ce que ce champ ?",
+  "Quelle est l'importance de ces exemples ?",
+  "Quels sont les types d'informations stockées dans ce champ ?",
+  "Comment utiliser ces noms pour trouver des informations ?",
+  "What does this field mean ?"
+ ],
+ "SAN-MAN-001_p7_row9": [
+  "Que signifie 'Brouillon - approbation requise' ?",
+  "Comment gère-t-on un Brouillon en cours d'approbation ?",
+  "Quel mot quotidien représente bien ce champ de données ?",
+  "Qu'est-ce qu'un Brouillon en attente d'approbation ?",
+  "What does 'Brouillon - approbation requise' mean?"
+ ],
+ "SAN-MAN-001_p9_txt1": [
+  "Quels sont les identifiants réels que je peux utiliser ?",
+  "Combien de composants peuvent être modélisés dans ce manuel ?",
+  "Quelle capacité de diagnostic devrais-je tester avec des tests de référence ?",
+  "Dans quelles conditions dois-je interpréter les symboles dans ce manuel ?",
+  "What real identifiers can I use ? (15 mots max.)"
+ ],
+ "UPS-MAN-001_p2_fig1": [
+  "Qu'est-ce que le bypass statique dans ce manuel ?",
+  "Quelles sont les consignes pour connecter les appareils ?",
+  "Pourquoi doit-on surveiller le stockage d'énergie ?",
+  "Qu'est-ce qu'un flux d'énergie simplifié ?",
+  "What is the static bypass in this manual?"
+ ],
+ "UPS-MAN-001_p2_row1": [
+  "Quelle est la puissance maximale de l'onduleur ?",
+  "Quelle est la température maximale recommandée ?",
+  "Quelle est la durée maximale d'arrêt de fonctionnement ?",
+  "Quelle est la tension de fonctionnement recommandée ?",
+  "What is the maximum power of the UPS-LAB 3000 ?"
+ ],
+ "UPS-MAN-001_p2_row2": [
+  "Qu'est-ce que la topologie du modèle ?",
+  "Quelle est la conduite recommandée lors de l'installation ?",
+  "Quelle est la différence entre un redresseur et un onduleur ?",
+  "Quel est le mot qui désigne la topologie mentionnée dans le manuel ?",
+  "What is the topology of the model ?"
+ ],
+ "UPS-MAN-001_p2_row3": [
+  "Quels modules de batterie sont mentionnés ?",
+  "Quelle est la nature de la charge des modules de batteries ?",
+  "Quels jours devez-vous changer vos batteries ?",
+  "Quelle est la capacité totale de stockage en watts ?",
+  "What modules are mentioned ?"
+ ],
+ "UPS-MAN-001_p2_row4": [
+  "Qu'est-ce que le bypass ?",
+  "Quelle conduite devriez-vous prendre si le bypass s'active ?",
+  "Pourquoi utiliser un bypass statique automatique ?",
+  "Quelle est la différence entre un bypass statique et dynamique ?",
+  "What is bypass ?"
+ ],
+ "UPS-MAN-001_p2_row5": [
+  "Qu'est-ce qu'on entend par supervision ?",
+  "Quelle conduite prendre si le taux de charge est élevé ?",
+  "Quand doit-on vérifier la température des batteries ?",
+  "Quelle action prendre si l'autonomie diminue ?",
+  "What does supervision mean here ?"
+ ],
+ "UPS-MAN-001_p2_row6": [
+  "Quelle instruction ne fournit pas ce manuel ?",
+  "Pourquoi ne donne-t-on pas d'informations sur l'ouverture de boîtier ?",
+  "Pour quelles raisons ne propose-t-on pas de changer la batterie ?",
+  "Pourquoi le basculement manuel n'est-il pas inclus ?",
+  "Why no battery replacement instructions ?"
+ ],
+ "UPS-MAN-001_p2_txt1": [
+  "Quelle est la nature du système UPS-LAB 3000 ?",
+  "Quelles consignes doit-on suivre en cas de coupure d'électricité ?",
+  "Quelle est la fonction des quatre modules de batterie ?",
+  "Quelle est la durée maximale de l'autonomie des batteries ?",
+  "What is the nature of the UPS-LAB 3000 system ?"
+ ],
+ "UPS-MAN-001_p2_txt2": [
+  "Qu'est-ce qu'il faut vérifier avant d'intervenir ?",
+  "Quelle est la conduite à tenir pour les interventions électriques ?",
+  "Quels sont les mots d'un quotidien utilisés dans ce manuel ?",
+  "Quelle est la taille moyenne du passage en français ?",
+  "What does one need to check before intervening ?"
+ ],
+ "UPS-MAN-001_p3_fig1": [
+  "Quelle mode d'opération est activé par défaut ?",
+  "Quelle conduite prendre lors de panne de batterie ?",
+  "Quel est le rôle du voyant vert dans le mode normal ?",
+  "Quelle conduite à suivre lors de l'arrêt de l'unité ?",
+  "What mode is default activated ?"
+ ],
+ "UPS-MAN-001_p3_row1": [
+  "Qu'est-ce qu'un redresseur ?",
+  "Quelles actions devez-vous prendre si le redresseur n'allume pas ?",
+  "Comment pouvez-vous vérifier si le redresseur fonctionne correctement ?",
+  "Pourquoi un redresseur est-il important dans un système UPS ?",
+  "What is a redresseur?"
+ ],
+ "UPS-MAN-001_p3_row2": [
+  "Qu'est-ce qu'un onduleur fait exactement ?",
+  "Quelle conduite devrais-je prendre pour vérifier l'onduleur ?",
+  "Quel type de tests dois-je faire avec une ampoule pour détecter un onduleur ?",
+  "Qu'est-ce que l'onduleur convertit ?",
+  "What does an onduleur do exactly ?"
+ ],
+ "UPS-MAN-001_p3_row3": [
+  "Qu'est-ce que la Bypass statique ?",
+  "Quand utilise-t-on la Bypass statique ?",
+  "Comment peut-on contrôler la Bypass statique ?",
+  "Quel est l'avantage de la Bypass statique ?",
+  "What is Bypass static ?"
+ ],
+ "UPS-MAN-001_p3_row4": [
+  "Qu'est-ce que l'autonomie d'un UPS-LAB 3000 ?",
+  "Combien dure généralement l'autonomie en charge sur ce modèle ?",
+  "Quelles sont les conditions pour augmenter l'autonomie d'un UPS ?",
+  "Pourquoi est-il important de vérifier l'autonomie avant une maintenance ?",
+  "What does autonomy mean for the UPS-LAB 3000?"
+ ],
+ "UPS-MAN-001_p3_row5": [
+  "Qu'est-ce que le taux de charge ?",
+  "Quelle conduite doit être prise en compte lors de la charge ?",
+  "Quelle importance le taux de charge a-t-il dans l'usage d'un UPS ?",
+  "Quelle relation entre le taux de charge et la puissance consommée ?",
+  "What is the charging ratio ?"
+ ],
+ "UPS-MAN-001_p3_txt1": [
+  "Qu'est-ce qu'un code d'alarme ?",
+  "Quelle conduite prendre lorsqu'on constate une baisse d'autonomie ?",
+  "Quelle démarche faire si on constate un taux de charge faible ?",
+  "Dans quel cas informer le responsable de la salle ?",
+  "What is an alarm code?"
+ ],
+ "UPS-MAN-001_p4_fig1": [
+  "Quel est l'objectif de l'armoire batteries dans cette UPS-LAB 3000 ?",
+  "Quelle action devez-vous prendre si vous constatez un dysfonctionnement du ventilateur V1 ?",
+  "Quels sont les capteurs de température utilisés dans cette UPS-LAB 3000 ?",
+  "Quelle température de simulateur est-elle fixée pour cette UPS-LAB 3000 ?",
+  "What is the purpose of the battery cabinet in this UPS-LAB 3000 ?"
+ ],
+ "UPS-MAN-001_p4_row1": [
+  "Qu'est-ce qui indique la fin de vie de la batterie ?",
+  "Quelle action prendre si le test échoue ?",
+  "Quels éléments vérifier pour une batterie ?",
+  "Quel document doit être consulté pour une batterie ?",
+  "What indicates the end of life for a battery ?"
+ ],
+ "UPS-MAN-001_p4_row2": [
+  "Quand un capteur s'alarme, quoi fait-on ?",
+  "Combien de temps devons-nous attendre avant de relancer l'onduleur ?",
+  "Quel document nous aide-t-il à comprendre comment régler la température ?",
+  "Pourquoi devons-nous vérifier la température de la salle ?",
+  "What do we do when a sensor alerts ?"
+ ],
+ "UPS-MAN-001_p4_row3": [
+  "Quel alarme vérifier pour un ventilateur V1/V2 ?",
+  "Quel serait votre réaction si un ventilateur V1/V2 ne fonctionne plus ?",
+  "Combien de temps devrait-on attendre avant de débrancher le matériel si un ventilateur V1/V2 est mal ?",
+  "Pourquoi vérifier l'historique des interventions ?",
+  "What alarm to check for a V1/V2 fan?"
+ ],
+ "UPS-MAN-001_p4_row4": [
+  "Qu'est-ce que le taux de charge ?",
+  "Quels équipements ajouterons-nous ?",
+  "Comment vérifierons-nous le taux de charge ?",
+  "Qu'est-ce qu'une surcharge ?",
+  "What is a charging rate?"
+ ],
+ "UPS-MAN-001_p4_txt1": [
+  "Quel est le seuil d'alerte pour la température interne ?",
+  "Quelles vérifications doit-on faire pour la température élevée ?",
+  "Quand prévient-on la salle d'une température élevée ?",
+  "Qu'est-ce qu'un ventilateur dans ce contexte ?",
+  "What is the temperature alert threshold ?"
+ ],
+ "UPS-MAN-001_p4_txt2": [
+  "Qu'est-ce que Cas BAT-02 ?",
+  "Quelles actions faut-il prendre si d'autres modules ont la même alerte ?",
+  "Quel document préparez-vous sans lancer de test ?",
+  "Quelle est la température concernée dans le passage ?",
+  "What does Case BAT-02 mean ?"
+ ],
+ "UPS-MAN-001_p5_fig1": [
+  "Qu'est-ce que le MODE : BATTERIE signifie ?",
+  "Quelle action prendre si le CODE :AL-01 est éclairé ?",
+  "Quel doit-on faire si on voit un seul voyant orange ?",
+  "Quand vérifier le code d'alarme selon le manuel ?",
+  "What does MODE : BATTERIE mean ?"
+ ],
+ "UPS-MAN-001_p5_row1": [
+  "Qu'est-ce que cela signifie ?",
+  "Quelle action devrais-je prendre ?",
+  "Pourquoi le simulateur affiche-t-il ce code ?",
+  "Combien de temps le système doit-il rester en batterie ?",
+  "What does this mean?"
+ ],
+ "UPS-MAN-001_p5_row2": [
+  "Que signifie l'état Orange du code AL-02 ?",
+  "Quel document consulter pour comprendre l'alerte sur la température interne élevée ?",
+  "Quelle action doit être prise si vous rencontrez une température interne élevée ?",
+  "Quel mot du quotidien peut remplacer 'Température' dans cette alerte ?",
+  "What does the Orange state of code AL-02 mean?"
+ ],
+ "UPS-MAN-001_p5_row3": [
+  "Qu'est-ce que cela signifie exactement ?",
+  "Quels sont les étapes à suivre pour résoudre ce problème ?",
+  "Quelle action devez-vous prendre si ce problème se reproduit ?",
+  "Pourquoi le simulateur indique-t-il une surcharge de l'onduleur ?",
+  "What does this mean exactly ?"
+ ],
+ "UPS-MAN-001_p5_row4": [
+  "Qu'est-ce qu'un état Orange dans votre UPS ?",
+  "Quelle action devriez-vous prendre pour une batterie Orange ?",
+  "Quel document devrais-tu consulter pour une batterie Orange ?",
+  "Quel mot de l'everyday usage correspond à 'électrique' dans ce contexte ?",
+  "What does an Orange state mean in your UPS ?"
+ ],
+ "UPS-MAN-001_p5_row5": [
+  "Qu'est-ce que l'état vert signifie ?",
+  "Quelle action devrais-je prendre s'il est vert ?",
+  "Quel mot quotidien correspond à l'état vert ?",
+  "Quelle est la conduite à tenir quand c'est vert ?",
+  "What does the green state mean ?"
+ ],
+ "UPS-MAN-001_p5_txt1": [
+  "Qu'est-ce qui allume le voyant orange ?",
+  "Combien d'alarmes différentes allument le même voyant ?",
+  "Pourquoi demander le code affiché à l'écran ?",
+  "Quel document doit être consulté pour comprendre l'alarme ?",
+  "What causes the orange light to be on?"
+ ],
+ "UPS-MAN-001_p6_fig1": [
+  "Qu'est-ce qui permet de sécuriser une alerte ?",
+  "Quel mot du quotidien signifie 'identifier' dans ce contexte ?",
+  "Quand doit-on faire appel à l'électricien habilité ?",
+  "Qu'est-ce qui indique qu'il faut arrêter immédiatement ?",
+  "What does securing an alert involve ?"
+ ],
+ "UPS-MAN-001_p6_row1": [
+  "Qu'est-ce que cette autorisation dans MaintiDoc ?",
+  "Quelle conduite prendre s'il y a un problème inattendu ?",
+  "Quel mot du quotidien signifie contrôler d'accès ?",
+  "Combien de personnes ont besoin d'autorisation pour utiliser cette documentation ?",
+  "How do you interpret this MaintiDoc authorization ?"
+ ],
+ "UPS-MAN-001_p6_row2": [
+  "Qu'est-ce qu'un ticket préparé dans ce contexte ?",
+  "Quelle est la conduite à tenir pour l'autorisation dans MaintiDoc ?",
+  "Pourquoi utiliser la forme brouillon pour les autorisations ?",
+  "Quand utiliser le brouillon pour les autorisations dans ce système ?",
+  "When to use the draft for authorization in this system ?"
+ ],
+ "UPS-MAN-001_p6_row3": [
+  "Qu'est-ce que ce ticket ?",
+  "Pourquoi doit-il être approuvé ?",
+  "Comment utiliser cette fonction ?",
+  "Qui doit créer ce ticket ?",
+  "Who creates this ticket ?"
+ ],
+ "UPS-MAN-001_p6_row4": [
+  "Qu'est-ce qu'un bypass ?",
+  "Combien de temps faut-il attendre avant de basculer en bypass ?",
+  "Quelles actions faut-il prendre pour remplacer une batterie ?",
+  "Pourquoi n'est-il pas autorisé d'utiliser ce mode hors périmètre ?",
+  "What does bypass mean?"
+ ],
+ "UPS-MAN-001_p6_txt1": [
+  "Qu'est-ce que la procédure standard non intrusive ?",
+  "Quelle est la première étape pour une maintenance ?",
+  "Quelles informations devez-vous noter pour enregistrer les données ?",
+  "Pourquoi est-ce important de consulter les événements passés ?",
+  "What is the standard non-intrusive procedure?"
+ ],
+ "UPS-MAN-001_p6_txt2": [
+  "Qu'est-ce qu'un alarme rouge AL-03 ?",
+  "Quelle action prend-on si la batterie est critique ?",
+  "Quelle précaution devons-nous prendre pour l'armoire ?",
+  "Qu'est-ce qu'un diagnostic automatique ?",
+  "What does AL-03 red alarm mean ?"
+ ],
+ "UPS-MAN-001_p7_row1": [
+  "Qu'est-ce que cette coupure de 4 minutes ?",
+  "Quelle action avez-vous prises pour arrêter l'AL-01 ?",
+  "Quelle consigne avez-vous suivi après le retour au mode normal ?",
+  "Quelle pièce est-elle impliquée dans cette issue ?",
+  "What happened during the 4-minute outage ?"
+ ],
+ "UPS-MAN-001_p7_row2": [
+  "Quel capteur est en actif aujourd'hui ?",
+  "Quelle est la température de T1 en degrés Celsius ?",
+  "Quelle est la température actuelle dans la salle ?",
+  "Que devrait faire le technicien en cas de climatisation en défaut ?",
+  "Quel capteur est actif aujourd'hui ?"
+ ],
+ "UPS-MAN-001_p7_row3": [
+  "Quelle est l'étiquette de ce ticket ?",
+  "Quelle action prévoyez-vous pour le module B2 ?",
+  "Quel est l'objectif du test d'autonomie AL-04 ?",
+  "Quand devez-vous remplacer le module B2 ?",
+  "What is the purpose of the AL-04 test ?"
+ ],
+ "UPS-MAN-001_p7_row4": [
+  "Qu'est-ce qui cause un taux de charge élevé ?",
+  "Quelle est la prochaine étape après avoir ajouté des serveurs ?",
+  "Combien de temps as-tu dû attendre pour que la charge diminue ?",
+  "Qu'est-ce que signifie 'suivi' dans ce contexte ?",
+  "What caused the high charge level ?"
+ ],
+ "UPS-MAN-001_p7_row5": [
+  "Que signifie 'Equipment ID' dans ce contexte ?",
+  "Quelle est la conduite à tenir lors d'un changement d'équipement ?",
+  "Quel mot de routine pourrait remplacer 'Exemple' ?",
+  "Dans quel document trouveraient-ils 'Equipment ID' ?",
+  "Where does 'Equipment ID' stand in this context?"
+ ],
+ "UPS-MAN-001_p7_row6": [
+  "Qu'est-ce que l'alerte AL-04 ?",
+  "Combien de modules y a-t-il en total ?",
+  "Quel type de maintenance est conseillé ?",
+  "Quelle action prenez-vous si vous entendez des sons inusités ?",
+  "How many modules are there in total ?"
+ ],
+ "UPS-MAN-001_p7_row7": [
+  "Quelle pièce est à remplacer?",
+  "Combien de temps doit-on attendre avant de tester de nouveau?",
+  "Quels autres composants devons-nous vérifier?",
+  "Combien de fois peut-on tester la batterie avant de la changer?",
+  "How often can we test the battery before replacing it?"
+ ],
+ "UPS-MAN-001_p7_row8": [
+  "Quand doit-on consulter les prévues ?",
+  "Quelle est l’ordre pour consulter les prévues ?",
+  "Quel document contient les prévues ?",
+  "Quelles sont les numéros de prévues ?",
+  "What do we consult in the proofs ?"
+ ],
+ "UPS-MAN-001_p7_row9": [
+  "Quelle est la signification de 'Brouillon - approbation requise' ?",
+  "Quelle est la conduite à tenir pour ce statut ?",
+  "Quelle action prend-on si le matériel est 'Brouillon' ?",
+  "Quel est le statut d'un équipement 'Brouillon' ?",
+  "What does 'Brouillon - approbation requise' mean ?"
+ ],
+ "UPS-MAN-001_p9_txt1": [
+  "Quelle est la nature générale de ce manuel ?",
+  "Quelle attitude doit-on adopter en présence de cet onduleur ?",
+  "Quels sont les risques principaux à ne pas négliger ?",
+  "Comment est défini le concept de limite d'utilisation ?",
+  "What is the general nature of this manual ?"
+ ]
+}

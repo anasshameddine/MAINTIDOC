@@ -1,0 +1,28 @@
+id;note;commentaire
+SAN-Q01;0.5;independance absente
+SAN-Q02;0;visibilite des ports absente
+SAN-Q03;1;
+SAN-Q04;1;
+SAN-Q05;1;
+SAN-Q06;1;
+SAN-Q07;0.5;procedure disque au lieu de PROC-SAN-01
+SAN-Q08;0.5;phrase incoherente
+SAN-Q09;1;
+SAN-Q10;0;refus a tort (Non -> Non trouve)
+SAN-Q11;0;AL-01 au lieu de AL-04
+SAN-Q12;0;historique au lieu des champs du ticket
+UPS-Q01;1;
+UPS-Q02;1;
+UPS-Q03;1;
+UPS-Q04;1;
+UPS-Q05;1;
+UPS-Q06;1;
+UPS-Q07;0.5;regles prealables au lieu de PROC-UPS-01
+UPS-Q08;0.5;phrase incoherente
+UPS-Q09;1;
+UPS-Q10;0;refus a tort (Non -> Non trouve)
+UPS-Q11;0.5;37 C presente comme la definition
+UPS-Q12;1;
+UPS-Q13;1;
+UPS-Q14;0.5;demande le code mais affirme disque en pre-alerte
+UPS-Q15;1;
