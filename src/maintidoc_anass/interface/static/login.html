@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion · MaintiDoc</title>
+<link rel="icon" href="/md-assets/logo_icon.png">
+<link rel="stylesheet" href="/md-assets/tokens.css">
+<style>
+  * {box-sizing:border-box;}
+  body {margin:0; min-height:100vh; min-height:100dvh; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    background:var(--md-paper); color:var(--md-ink); font:400 var(--md-t-lg)/1.5 var(--md-sans);}
+  .context {background:var(--md-ink); color:#fff; padding:40px 48px; display:flex; flex-direction:column; justify-content:space-between; gap:48px;}
+  .context img {height:26px; width:auto; align-self:flex-start; display:block;}
+  .context h2 {margin:0 0 32px; max-width:15em; font-size:30px; line-height:1.25; font-weight:500; letter-spacing:-.01em; text-wrap:balance;}
+  .context dl {margin:0; max-width:440px;}
+  .context dl div {display:grid; grid-template-columns:112px 1fr; gap:16px; padding:12px 0; border-top:1px solid #2b3848; font-size:var(--md-t-md);}
+  .context dt {color:#a9b4c0;} .context dd {margin:0; color:#fff;}
+  main {display:flex; align-items:center; padding:40px clamp(24px,9vw,144px);}
+  form {width:100%; max-width:360px;}
+  h1 {margin:0 0 28px; font-size:var(--md-t-xl); line-height:1.3; font-weight:600; letter-spacing:-.01em;}
+  label {display:block; margin-bottom:6px; font-size:var(--md-t-md); font-weight:500;}
+  .field {position:relative; margin-bottom:20px;}
+  input {width:100%; height:44px; padding:0 12px; font:inherit; color:inherit; background:#fff;
+    border:1px solid var(--md-line-strong); border-radius:var(--md-r);}
+  input:hover {border-color:var(--md-ink-2);}
+  input:focus-visible, button:focus-visible {outline:2px solid var(--md-green-700); outline-offset:1px; border-color:var(--md-green-700);}
+  [aria-invalid="true"] {border-color:var(--md-err);}
+  #password {padding-right:92px;}
+  .reveal {position:absolute; right:4px; bottom:4px; height:36px; padding:0 10px; border:0; border-radius:3px; background:none;
+    color:var(--md-ink-2); font:500 var(--md-t-sm) var(--md-sans); cursor:pointer;}
+  .reveal:hover {background:var(--md-surface); color:var(--md-ink);}
+  .submit {width:100%; height:44px; margin-top:4px; border:0; border-radius:var(--md-r); background:var(--md-ink); color:#fff;
+    font:500 var(--md-t-lg) var(--md-sans); cursor:pointer;}
+  .submit:hover {background:#1b2a3d;} .submit:disabled {background:var(--md-ink-3); cursor:default;}
+  .error {margin:0 0 20px; padding:10px 12px; border-left:3px solid var(--md-err); background:var(--md-err-bg);
+    color:var(--md-err); font-size:var(--md-t-md);}
+  .help {margin:24px 0 0; font-size:var(--md-t-md); color:var(--md-ink-3);}
+  @media (max-width:820px) {
+    body {grid-template-columns:1fr; grid-template-rows:auto 1fr;}
+    .context {padding:20px 24px;} .context > div {display:none;} .context img {height:22px;}
+    main {align-items:flex-start; padding:48px 24px;} form {margin:0 auto;}
+  }
+</style>
+</head>
+<body>
+<aside class="context">
+  <img src="/md-assets/logo_full_dark.png" alt="MaintiDoc">
+  <div>
+    <h2>La réponse est dans le manuel. MaintiDoc vous donne la page.</h2>
+    <dl>
+      <div><dt>Réponses</dt><dd>Tirées des manuels, avec le passage cité</dd></div>
+      <div><dt>Accès</dt><dd>Documents ouverts selon votre rôle</dd></div>
+      <div><dt>Tickets</dt><dd>Créés seulement après votre validation</dd></div>
+    </dl>
+  </div>
+</aside>
+<main>
+  <form id="form" method="post" action="/login" novalidate>
+    <h1>Connexion</h1>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="field">
+      <label for="username">Identifiant</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+    </div>
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="reveal" type="button" aria-controls="password" aria-pressed="false">Afficher</button>
+    </div>
+    <button class="submit" type="submit">Se connecter</button>
+    <p class="help">Pas de compte ou mot de passe oublié&nbsp;? Adressez-vous à l'administrateur de MaintiDoc.</p>
+  </form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const form = $("form"), submit = form.querySelector(".submit"), reveal = form.querySelector(".reveal");
+reveal.onclick = () => {
+  const show = $("password").type === "password";
+  $("password").type = show ? "text" : "password";
+  reveal.textContent = show ? "Masquer" : "Afficher";
+  reveal.setAttribute("aria-pressed", show);
+};
+function fail(text, fields) {
+  $("error").textContent = text; $("error").hidden = false;
+  for (const id of ["username", "password"]) $(id).setAttribute("aria-invalid", fields.includes(id));
+  if (fields.length) $(fields[0]).focus();
+}
+form.onsubmit = async (event) => {
+  event.preventDefault();
+  const missing = ["username", "password"].filter((id) => !$(id).value.trim());
+  if (missing.length) return fail(missing.length === 2 ? "Saisissez votre identifiant et votre mot de passe."
+    : missing[0] === "username" ? "Saisissez votre identifiant." : "Saisissez votre mot de passe.", missing);
+  submit.disabled = true; submit.textContent = "Connexion…";
+  try {
+    const response = await fetch("/login", {method: "POST", body: new URLSearchParams(new FormData(form))});
+    if (response.ok) return location.reload();
+    if (response.status === 400) {
+      $("password").value = "";
+      fail("Identifiant ou mot de passe incorrect. Après 5 échecs, le compte est bloqué 5 minutes.", ["password", "username"]);
+    } else fail("Le serveur a renvoyé une erreur. Réessayez dans un instant.", []);
+  } catch { fail("Serveur injoignable. Vérifiez que MaintiDoc est lancé, puis réessayez.", []); }
+  submit.disabled = false; submit.textContent = "Se connecter";
+};
+</script>
+</body>
+</html>

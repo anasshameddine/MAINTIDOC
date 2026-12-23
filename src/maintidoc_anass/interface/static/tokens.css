@@ -1,0 +1,24 @@
+/* Systeme de design MaintiDoc : partage par la connexion, l'application et la page d'appel. */
+@font-face {font-family:"Plex Sans"; font-weight:400; font-display:swap; src:url("/md-assets/plex-sans-400.woff2") format("woff2");}
+@font-face {font-family:"Plex Sans"; font-weight:500; font-display:swap; src:url("/md-assets/plex-sans-500.woff2") format("woff2");}
+@font-face {font-family:"Plex Sans"; font-weight:600; font-display:swap; src:url("/md-assets/plex-sans-600.woff2") format("woff2");}
+@font-face {font-family:"Plex Mono"; font-weight:400; font-display:swap; src:url("/md-assets/plex-mono-400.woff2") format("woff2");}
+@font-face {font-family:"Plex Mono"; font-weight:500; font-display:swap; src:url("/md-assets/plex-mono-500.woff2") format("woff2");}
+
+:root {
+  color-scheme: light;
+  /* neutres, derives de l'anthracite du logo */
+  --md-ink:#0a1524; --md-ink-2:#445161; --md-ink-3:#5f6b78;
+  --md-line:#dbe0e5; --md-line-strong:#8d98a4; --md-surface:#f4f6f7; --md-hover:#e9edef; --md-paper:#ffffff;
+  /* vert du logo : 500 pour les reperes, 700 pour le texte (contraste suffisant sur blanc) */
+  --md-green:#06bf7d; --md-green-700:#04704c;
+  /* etats */
+  --md-warn:#7a4a00; --md-warn-bg:#fff6e3; --md-warn-line:#e0a030;
+  --md-err:#a8231b; --md-err-bg:#fdf1f0;
+  /* typographie */
+  --md-sans:"Plex Sans","Segoe UI",system-ui,sans-serif;
+  --md-mono:"Plex Mono","Cascadia Code",Consolas,monospace;
+  --md-t-xs:12px; --md-t-sm:13px; --md-t-md:14px; --md-t-lg:16px; --md-t-xl:24px;
+  /* rayons : 4 px pour les commandes, 6 px pour les blocs */
+  --md-r:4px; --md-r-lg:6px;
+}

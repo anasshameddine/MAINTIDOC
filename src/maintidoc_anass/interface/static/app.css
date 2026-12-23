@@ -1,0 +1,227 @@
+/* Application MaintiDoc. Les valeurs viennent de tokens.css.
+   Les !important ne servent qu'a passer devant les styles internes de Gradio. */
+
+/* ---------- socle ---------- */
+html, body {height:100%; margin:0; background:var(--md-paper) !important;}
+.gradio-container {padding:0 !important; max-width:none !important; min-height:0 !important; color:var(--md-ink) !important;
+  font-family:var(--md-sans) !important; font-size:var(--md-t-md); background:var(--md-paper) !important;}
+.gradio-container .main, .gradio-container .main > .wrap, .gradio-container main.contain {padding:0 !important; margin:0 !important; max-width:none !important;}
+.gradio-container main.contain > .column {gap:0 !important;}
+footer.gradio-footer, .gradio-container > .main > footer {display:none !important;}
+.gradio-container .prose {font-family:inherit; font-size:inherit; color:inherit; max-width:none;}
+.gradio-container .prose > *:first-child {margin-top:0;}
+#md-app .html-container {padding:0 !important;}
+#md-app .block {border:0 !important; background:none !important; box-shadow:none !important; overflow:visible;}
+#md-app button:focus-visible, #md-app a:focus-visible, #md-app summary:focus-visible, .md-topbar button:focus-visible {
+  outline:2px solid var(--md-green-700) !important; outline-offset:2px;}
+#md-app code, #md-app .md-ref {font-family:var(--md-mono) !important; font-size:.93em; font-weight:500; padding:0 !important;
+  border:0 !important; background:none !important; color:inherit !important; white-space:nowrap;}
+
+#md-app {display:grid !important; grid-template-columns:264px minmax(0,1fr); gap:0 !important; height:100vh; height:100dvh;}
+#md-top {display:none;}
+
+/* boutons : une hauteur, un rayon, trois variantes (principal, secondaire, texte) */
+#md-app button.lg {min-width:0 !important; flex:0 0 auto !important; height:36px; padding:0 14px !important; border-radius:var(--md-r) !important;
+  font:500 var(--md-t-md)/1 var(--md-sans) !important; box-shadow:none !important; transition:background-color .12s;}
+#md-app button.lg.secondary {background:#fff !important; color:var(--md-ink) !important; border:1px solid var(--md-line-strong) !important;}
+#md-app button.lg.secondary:hover {background:var(--md-hover) !important;}
+#md-app button.lg.primary {background:var(--md-ink) !important; color:#fff !important; border:1px solid var(--md-ink) !important;}
+#md-app button.lg.primary:hover {background:#1b2a3d !important;}
+
+/* ---------- colonne laterale ---------- */
+#md-side {height:100%; min-height:0; overflow-y:auto; padding:20px 16px 16px; gap:0 !important; flex-wrap:nowrap !important;
+  background:var(--md-surface); border-right:1px solid var(--md-line);}
+#md-side > * {flex:0 0 auto !important; width:100%;}
+.md-brand img {height:24px !important; width:auto; margin:0 0 20px 8px !important; display:block;}
+#md-side #md-new {width:100%; margin-bottom:28px;}
+#md-app .md-h {margin:0 !important; padding:0 8px; font-size:var(--md-t-sm); line-height:20px; font-weight:600; color:var(--md-ink);}
+#md-app .md-muted {margin:0; color:var(--md-ink-3); font-size:var(--md-t-sm);}
+#md-tickets .md-muted {padding:4px 8px;}
+.md-manuals, .md-tickets {list-style:none !important; margin:4px 0 28px !important; padding:0 !important;}
+.md-manuals li, .md-tickets li {margin:0 !important; padding:8px !important; line-height:18px; font-size:var(--md-t-sm);}
+.md-manuals b {display:block; font:500 var(--md-t-sm)/18px var(--md-mono); color:var(--md-ink);}
+.md-manuals span {display:block; color:var(--md-ink-2);}
+.md-manuals small {display:block; font-size:var(--md-t-xs); color:var(--md-ink-3);}
+#md-tickets-head {display:flex; flex-wrap:nowrap !important; align-items:center; justify-content:space-between; gap:8px;}
+#md-tickets-head > .block {width:auto !important; flex:1 1 auto !important; min-width:0 !important;}
+#md-app #md-refresh {height:24px; padding:0 8px !important; border:0 !important; background:none !important; color:var(--md-ink-2) !important; font-size:var(--md-t-xs) !important;}
+#md-app #md-refresh:hover {background:var(--md-hover) !important; color:var(--md-ink) !important;}
+.md-tickets .md-eq {color:var(--md-ink-3); font-size:var(--md-t-xs); margin-left:4px;}
+.md-tickets .md-ticket {display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; color:var(--md-ink-2);}
+#md-side #md-who {margin-top:auto !important;}
+.md-user {padding:16px 8px 0; border-top:1px solid var(--md-line); font-size:var(--md-t-sm); line-height:18px; display:grid; grid-template-columns:1fr auto; column-gap:8px;}
+.md-user b {font-weight:600;} .md-user span {color:var(--md-ink-2); text-align:right;}
+.md-user small {grid-column:1/-1; font-size:var(--md-t-xs); color:var(--md-ink-3);}
+#md-app .md-user a {justify-self:start; margin-top:8px; color:var(--md-ink) !important; font-weight:500; text-decoration:underline !important; text-decoration-color:var(--md-line-strong) !important; text-underline-offset:3px;}
+#md-app .md-user a:hover {text-decoration-color:currentColor !important;}
+
+/* ---------- zone principale ---------- */
+#md-main {--md-col:760px; height:100%; min-height:0; gap:0 !important; flex-wrap:nowrap !important; background:var(--md-paper);}
+#md-main > * {width:100%;}
+
+/* accueil */
+#md-empty {flex:1 1 0 !important; min-height:0; overflow-y:auto; justify-content:flex-end; gap:20px !important;
+  max-width:calc(var(--md-col) + 48px); margin:0 auto; padding:32px 24px 28px;}
+#md-empty > * {flex:0 0 auto !important;}
+#md-app .md-intro h1 {margin:0 0 6px !important; font-size:28px; line-height:36px; font-weight:600; letter-spacing:-.015em; color:var(--md-ink);}
+#md-app .md-intro p {margin:0; max-width:34em; font-size:var(--md-t-lg); line-height:24px; color:var(--md-ink-2);}
+#md-examples {gap:0 !important; border-top:1px solid var(--md-line);}
+#md-app button.lg.md-example {width:100%; height:44px; justify-content:flex-start; text-align:left; padding:0 8px !important; border:0 !important;
+  border-bottom:1px solid var(--md-line) !important; border-radius:0 !important; font-weight:400 !important; color:var(--md-ink) !important;}
+#md-app button.lg.md-example:hover {background:var(--md-surface) !important;}
+
+/* fil de discussion */
+#md-chat {flex:1 1 0 !important; min-height:0 !important; height:auto !important;}
+#md-chat .icon-button-wrapper, #md-chat .message-buttons-right, #md-chat .message-buttons-left {display:none !important;}
+#md-chat .panel-wrap, #md-chat .bubble-wrap {padding:0 !important; background:none !important; overflow-y:auto;}
+#md-chat .message-wrap {max-width:calc(var(--md-col) + 48px); margin:0 auto; padding:12px 24px 32px !important; gap:0 !important;}
+#md-chat .message-row, #md-chat .message, #md-chat .role, #md-chat .flex-wrap, #md-chat .message > div {
+  margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; border-radius:0 !important;
+  width:100% !important; max-width:none !important; color:var(--md-ink) !important;}
+#md-chat .message-row {max-width:none !important;}
+#md-chat .prose, #md-chat .md {font-size:var(--md-t-lg) !important; line-height:26px !important; padding:0 !important; opacity:1 !important;}
+#md-chat .md-q {margin-top:28px; padding-top:28px; border-top:1px solid var(--md-line); font-size:20px; line-height:28px; font-weight:600; letter-spacing:-.01em; overflow-wrap:anywhere;}
+#md-chat .message-row:first-child .md-q {margin-top:0; border-top:0; padding-top:20px;}
+#md-chat .md-reply {display:inline-block; margin-top:16px; padding:2px 10px; border-radius:var(--md-r); background:var(--md-surface); font-size:var(--md-t-md); font-weight:500;}
+#md-chat .message-row img {max-width:240px !important; max-height:180px; width:auto !important; margin-top:12px !important; border-radius:var(--md-r-lg); border:1px solid var(--md-line);}
+#md-chat .md-a {padding-top:14px;}
+#md-chat .md-a > header {display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-bottom:8px; font-size:var(--md-t-md); line-height:20px; color:var(--md-ink-2);}
+#md-chat .md-a > header .md-ref {color:var(--md-ink) !important;}
+#md-chat .md-status {color:var(--md-warn); font-weight:500;}
+#md-chat .md-a p {margin:0 0 10px;} #md-chat .md-a p:last-child {margin-bottom:0;}
+#md-chat .md-body {max-width:68ch;}
+#md-chat .md-a .md-body ol, #md-chat .md-draft ol {margin:0 0 10px; padding:0 0 0 28px; list-style:decimal;}
+#md-chat .md-a li {margin:0 0 6px; padding-left:4px;} #md-chat .md-a li::marker {color:var(--md-ink-3); font-variant-numeric:tabular-nums;}
+
+/* avis : un filet colore, pas de cadre */
+#md-chat .md-notice {padding:10px 14px; border-left:3px solid var(--md-line-strong); background:var(--md-surface); font-size:var(--md-t-md); line-height:22px; margin-bottom:14px !important;}
+#md-chat .md-ask {padding:0; border:0; background:none; font-size:var(--md-t-lg); line-height:26px;}
+#md-chat .md-ok {border-color:var(--md-green);} #md-chat .md-ok b {font-weight:600;}
+#md-chat .md-warn {border-color:var(--md-warn-line); background:var(--md-warn-bg);}
+#md-chat .md-err {border-color:var(--md-err); background:var(--md-err-bg); color:var(--md-err);}
+
+/* sources : un registre dont chaque ligne s'ouvre sur le passage du manuel */
+#md-chat .md-sec {margin-top:20px;}
+#md-chat h4 {margin:0 0 6px !important; font-size:var(--md-t-sm) !important; line-height:20px; font-weight:600; color:var(--md-ink);}
+#md-chat .md-src {margin:0; border:0; border-top:1px solid var(--md-line); border-radius:0; background:none; font-size:var(--md-t-md);}
+#md-chat .md-src:last-child {border-bottom:1px solid var(--md-line);}
+#md-chat .md-src summary {display:grid; grid-template-columns:132px 72px minmax(0,1fr) 16px; align-items:center; gap:12px; min-height:40px; padding:0 8px; cursor:pointer; list-style:none; line-height:20px; font-weight:400;}
+#md-chat summary::-webkit-details-marker {display:none;} #md-chat summary::marker {content:"";}
+#md-chat .md-src summary:hover {background:var(--md-surface);}
+#md-chat .md-src summary::after {content:""; width:7px; height:7px; margin-left:3px; border:solid var(--md-ink-2); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg);}
+#md-chat .md-src[open] summary::after {transform:translateY(2px) rotate(225deg);}
+#md-chat .md-doc {font:500 var(--md-t-sm) var(--md-mono); color:var(--md-green-700);}
+#md-chat .md-page {font-variant-numeric:tabular-nums;} #md-chat .md-label {color:var(--md-ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+#md-chat .md-src blockquote {margin:0 8px 14px !important; padding:2px 0 2px 14px !important; border:0 !important; border-left:3px solid var(--md-green) !important; background:none;
+  color:var(--md-ink-2) !important; font-size:var(--md-t-md) !important; line-height:22px; font-style:normal; max-height:240px; overflow:auto;}
+
+/* tableau d'antecedents */
+#md-chat .md-table {overflow-x:auto;}
+#md-chat table {width:100%; margin:0 !important; border-collapse:collapse; border:0 !important; font-size:var(--md-t-md); line-height:20px; display:table;}
+#md-chat th, #md-chat td {padding:9px 8px !important; border:0 !important; border-bottom:1px solid var(--md-line) !important; text-align:left; vertical-align:top; background:none !important;}
+#md-chat th {font-weight:500; color:var(--md-ink-3); font-size:var(--md-t-sm);} #md-chat .md-nowrap {white-space:nowrap; font-variant-numeric:tabular-nums;}
+
+/* brouillon de ticket : le seul bloc encadre, car c'est un document a valider */
+#md-chat .md-draft {border:1px solid var(--md-line-strong); border-radius:var(--md-r-lg); padding:16px 20px;}
+#md-chat .md-draft h4 {font-size:var(--md-t-lg) !important; margin-bottom:12px !important;}
+#md-chat .md-draft dl {display:grid; grid-template-columns:112px minmax(0,1fr); gap:8px 16px; margin:0; font-size:var(--md-t-md); line-height:22px;}
+#md-chat .md-draft dt {margin:0; color:var(--md-ink-3); font-weight:400;} #md-chat .md-draft dd {margin:0;}
+
+/* pied de reponse */
+#md-chat .md-a > footer {display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-top:12px; font-size:var(--md-t-sm); line-height:28px;}
+#md-chat .md-trace {flex:1; min-width:0; margin:0; border:0; background:none; font-size:var(--md-t-sm);}
+#md-chat .md-trace summary {display:inline-block; padding:0 8px; cursor:pointer; color:var(--md-ink-3); border-radius:var(--md-r); font-weight:400; list-style:none;}
+#md-chat .md-trace summary:hover, #md-chat .md-copy:hover {background:var(--md-hover); color:var(--md-ink);}
+#md-chat .md-trace ol {margin:4px 0 0 8px; padding:0; list-style:none; font:400 var(--md-t-xs)/20px var(--md-mono); color:var(--md-ink-2); overflow-wrap:anywhere;}
+#md-chat .md-trace li {margin:0; padding:0;}
+#md-chat .md-copy {order:2; padding:0 8px; border:0; border-radius:var(--md-r); background:none; color:var(--md-ink-2); font:500 var(--md-t-sm)/28px var(--md-sans); cursor:pointer;}
+
+/* attente : seule animation de l'interface, elle signale un calcul en cours */
+#md-chat .md-wait {padding-top:16px; color:var(--md-ink-2); font-size:var(--md-t-md);}
+#md-chat .md-wait span::after {content:""; display:block; width:160px; height:2px; margin-top:8px; background:linear-gradient(var(--md-green),var(--md-green)) no-repeat 0 0/40px 2px var(--md-line); animation:md-run 1.4s ease-in-out infinite alternate;}
+@keyframes md-run {to {background-position:120px 0;}}
+@media (prefers-reduced-motion:reduce) {#md-chat .md-wait span::after {animation:none; background-size:100% 2px;}}
+
+/* ---------- saisie ---------- */
+#md-dock {flex:0 0 auto !important; gap:0 !important; max-width:calc(var(--md-col) + 48px); margin:0 auto; padding:0 24px 12px;}
+#md-app .md-choice {display:flex; align-items:center; gap:8px !important; padding:12px 0; border-top:1px solid var(--md-line);}
+#md-app .md-choice.hide, #md-app .md-choice.hidden {display:none;}
+#md-app .md-choice > .block {flex:1 1 auto !important; width:auto !important; min-width:0 !important;}
+#md-app .md-choice p {margin:0; font-size:var(--md-t-md); font-weight:500;}
+#md-app #md-composer {border:1px solid var(--md-line-strong) !important; border-radius:var(--md-r-lg) !important; background:#fff !important; padding:0 !important; overflow:hidden;}
+#md-app #md-composer:focus-within {border-color:var(--md-green-700) !important; box-shadow:0 0 0 1px var(--md-green-700) !important;}
+#md-composer .full-container, #md-composer .input-container, #md-composer .input-wrapper {border:0 !important; background:none !important; box-shadow:none !important; padding:0 !important;}
+#md-composer .input-wrapper {padding:7px !important;}
+#md-composer .input-row {align-items:flex-end; gap:4px;}
+#md-composer textarea {font:400 var(--md-t-lg)/24px var(--md-sans) !important; padding:6px 4px !important; color:var(--md-ink) !important; background:none !important; border:0 !important; box-shadow:none !important;}
+#md-composer textarea::placeholder {color:var(--md-ink-3) !important; opacity:1;}
+#md-app #md-composer .upload-button, #md-app #md-composer .submit-button {width:36px !important; height:36px !important; min-width:36px; margin:0 !important; padding:0 !important; border-radius:var(--md-r) !important; display:flex; align-items:center; justify-content:center; box-shadow:none !important; border:0 !important;}
+#md-app #md-composer .upload-button {background:none !important; color:var(--md-ink-2) !important;}
+#md-app #md-composer .upload-button:hover {background:var(--md-hover) !important; color:var(--md-ink) !important;}
+#md-app #md-composer .submit-button {background:var(--md-ink) !important; color:#fff !important;}
+#md-app #md-composer .submit-button:hover {background:#1b2a3d !important;}
+#md-app .md-foot {margin:8px 0 0; font-size:var(--md-t-xs); line-height:16px; color:var(--md-ink-3);}
+
+/* ---------- tablette et telephone ---------- */
+@media (max-width:900px) {
+  #md-top {display:block; border:0 !important;} #md-top .html-container {padding:0 !important;}
+  .md-topbar {display:flex; align-items:center; justify-content:space-between; height:52px; padding:0 16px; border-bottom:1px solid var(--md-line);}
+  .md-topbar img {height:20px !important; width:auto; margin:0 !important;}
+  .md-topbar button {height:36px; padding:0 12px; border:1px solid var(--md-line-strong); border-radius:var(--md-r); background:#fff; color:var(--md-ink); font:500 var(--md-t-md) var(--md-sans);}
+  #md-app {grid-template-columns:minmax(0,1fr); height:calc(100vh - 52px); height:calc(100dvh - 52px);}
+  #md-side {display:none !important; position:fixed; inset:52px auto 0 0; width:288px !important; height:auto; z-index:30;}
+  .md-open #md-side {display:flex !important;}
+  .md-open #md-main::before {content:""; position:fixed; inset:52px 0 0; z-index:20; background:rgba(10,21,36,.4);}
+  .md-brand {display:none;}
+}
+@media (max-width:600px) {
+  #md-empty {padding:24px 16px 20px;} #md-dock {padding:0 16px 10px;}
+  #md-chat .message-wrap {padding:4px 16px 24px !important;}
+  #md-app .md-intro h1 {font-size:24px; line-height:30px;}
+  #md-app button.lg.md-example {height:auto; min-height:44px; padding:10px 4px !important; line-height:20px !important; white-space:normal;}
+  #md-chat .md-src summary {grid-template-columns:auto 1fr 16px; gap:0 12px; padding:8px 4px;}
+  #md-chat .md-src .md-label {grid-column:1/3; grid-row:2;}
+  #md-chat .md-draft {padding:14px 16px;} #md-chat .md-draft dl {grid-template-columns:1fr; gap:0;} #md-chat .md-draft dd {margin-bottom:10px;}
+  #md-app .md-choice {flex-wrap:wrap;} #md-app .md-choice > .block {flex:1 0 100% !important;}
+  #md-app .md-choice button.lg {flex:1 1 0 !important; height:44px;}
+}
+
+/* ---------- priorite sur les marges « prose » de Gradio ---------- */
+#md-side .md-brand img {margin:0 0 20px 8px !important;}
+#md-side .md-user a {margin:8px 0 0 !important; padding:0 !important;}
+#md-side ul.md-manuals {margin:4px 0 24px !important;}
+#md-app #md-side .html-container, #md-app #md-side .prose {overflow:visible;}
+/* accueil : la question et la saisie forment un seul groupe centre */
+@media (min-width:601px) {
+  #md-main:has(#md-empty):not(:has(#md-chat)) {justify-content:center;}
+  #md-main:has(#md-empty):not(:has(#md-chat)) #md-empty {flex:0 1 auto !important;}
+}
+/* passage issu d'un tableau du manuel : colonnes lisibles */
+#md-chat .md-row {display:grid; grid-template-columns:148px minmax(0,1fr); gap:2px 16px; margin:0 0 10px;}
+#md-chat .md-row:last-child {margin-bottom:0;}
+#md-chat .md-row dt {margin:0; color:var(--md-ink-3); font-weight:400;} #md-chat .md-row dd {margin:0; color:var(--md-ink);}
+@media (max-width:600px) {#md-chat .md-row {grid-template-columns:1fr;} #md-chat .md-row dd {margin-bottom:6px;}}
+#md-chat .md-table, #md-chat .md-table * {border-left:0 !important; border-right:0 !important; border-radius:0 !important;}
+#md-chat .md-eqline .md-ref {margin-right:6px;}
+#md-chat .md-reply + *, #md-chat .md-reply {margin-bottom:2px;}
+#md-chat th {white-space:nowrap; overflow-wrap:normal; word-break:normal;}
+#md-composer .textarea-wrapper {margin:0 !important; padding:0 !important; align-self:center; line-height:0;}
+#md-composer textarea {display:block; margin:0 !important; min-height:36px;}
+#md-top button.md-menu {height:36px; padding:0 12px; border:1px solid var(--md-line-strong) !important; border-radius:var(--md-r); background:#fff; font:500 var(--md-t-md)/1 var(--md-sans);}
+@media (max-width:600px) {
+  /* antecedents : une fiche par ligne plutot qu'un tableau comprime */
+  #md-chat .md-table thead {display:none;} #md-chat .md-table, #md-chat .md-table table, #md-chat .md-table tbody {display:block;}
+  #md-chat .md-table tr {display:grid; grid-template-columns:auto auto 1fr; gap:2px 12px; padding:10px 4px; border-bottom:1px solid var(--md-line) !important;}
+  #md-chat .md-table tr:first-child {border-top:1px solid var(--md-line) !important;}
+  #md-chat .md-table td {padding:0 !important; border:0 !important;}
+  #md-chat .md-table td:nth-child(3) {grid-row:2; grid-column:1/-1;} #md-chat .md-table td:nth-child(4) {text-align:right;}
+}
+#md-chat .message-row .image-container, #md-chat .message-row .image-frame, #md-chat .message-row button:has(img) {justify-content:flex-start !important; display:flex; background:none !important; width:auto !important; height:auto !important;}
+#md-chat .message-row img {margin-left:0 !important; object-position:left;}
+@media (max-width:600px) {#md-chat .md-table, #md-chat .md-table table {margin:0 !important; padding:0 !important; width:100%;} #md-chat .md-table tr {margin:0 !important;}}
+
+/* ---------- dictee ---------- */
+#md-app #md-composer .md-mic {flex:0 0 36px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border:0; border-radius:var(--md-r); background:none; color:var(--md-ink-2); cursor:pointer;}
+#md-app #md-composer .md-mic:hover {background:var(--md-hover); color:var(--md-ink);}
+#md-app #md-composer .md-mic[data-state="rec"] {background:var(--md-err-bg); color:var(--md-err);}
+#md-app #md-composer .md-mic:disabled {opacity:.45; cursor:wait;}
